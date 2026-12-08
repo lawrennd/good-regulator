@@ -66,23 +66,25 @@ We can make a link from the good regulator for the state marginal of $\occ$, whi
 Naturally, the notion of regulation coincides with actions and policies.
 The main conceptual jump from the good regulator to RL sits in the optimization criterion. 
 In typical POMDPs, an optimal policy is defined as maximizing the expected cumulative sum of a reward function $\max_\pi \mathbb{E}_{d^\pi} r(s, a)$.
-The closest analogy of reward in the good regulator sits in the deterministic outcome channel $z = \psi(s,a)$.
+The natural analogy to reward in the good regulator is the deterministic outcome channel $z = \psi(s,a)$.
 An optimal regulator is then defined by the policy that minimizes the entropy on the outcome law as expressed through the pushforward $p_\pi(z) = \psi_\#\occ$ such that $\min_\pi H[p_\pi(z)]$.
 Similar to convex RL from \S\ref{sec:prelim}, this objective cannot be expressed with a fixed reward on state-action pairs.
 Moreover, a major caveat with this objective is that minimal entropy alone leads to the dark room problem \citep{Friston-dark12}, where an agent finds a dark room, stands still and predictably accomplishes nothing.
-Keeping the outcome in a desirable set $G \subset \Zcal$ resolves this, which \citet{Conant-good70} sketch but then leave implicit.
+Keeping the outcome in a desirable set $G \subset \Zcal$ resolves this, which \citet{Conant-good70} sketch this idea but then leave its realisation implicit.
 
 The last core ingredient from the good regulator to map onto RL is the disturbance and how it leads to the error- and cause-controlled regulation of Figure~\ref{fig:oneshot}.
 Like the abstraction of state, disturbances are general, as they can be exogenous or endogenous to the agent and regular or irregular in time.
 An exogenous disturbance most closely maps onto error-controlled regulation, as it enters through the dynamics $P$ or the outcome channel $\psi$ and the agent can only counteract its effects.
 For instance, it can be irreducible measurement or actuator noise, an occlusion of the state, or a drift in the environment law.
-The cause-controlled setting is more subtle, as it counters a disturbance before it enters the state, but whether a disturbance is viewed as entering before or after depends on the boundary of the environment state.
-\citet[p.~92]{Conant-good70} illustrate this with a cow that senses cold air at its skin before its blood temperature falls, which can be seen as cause control on the blood temperature but error control on the skin.
-Endogenous examples of cause control follow more naturally, since an agent can read its own processes before they take effect, for example by anticipating the interference of its own learning or the sensory changes that its actions will cause in its own embodiment.
-The endogenous reading is also what leads to the aphorism of modelling.
-A policy that acts directly on the history is error-controlled, yet the agent may instead act on a belief inferred from this history.
-This belief predicts the hidden state and the regular disturbances, so from its internal view the policy counters the prediction as if it directly read the cause.
-As an example take a legged robot walking on ice, correcting its balance after a slip is error control, choosing its next step from friction it sensed in recent steps is acting on a prediction of the cause, and seeing the ice ahead is reading the cause before it enters the gait.
+The cause-controlled setting is more subtle, ostensibly this setting suggests that the disturbance is encountered \emph{before} it enters teh state. But note that whether a disturbance is viewed as entering before or after depends on the boundary of the environment and the agent.
+For example, consider a cow that senses cold air at its skin before its blood temperature falls \citep[see][p.~92]{Conant-good70}. If the reguland, $Z$, is the blood temperature then we can see this as cause control. But if the reguland is the skin temperature we can see this as error control.
+Endogenous examples of cause control follow more naturally, since an agent can read its own processes before they take effect, for example by anticipating the interference of its own learning or the sensory changes that its actions will cause in its own embodiment. For example, consider walking off the end of a travelator or an escalator. An adult, having experienced this movement many times before can see the end of the travelator and adjust their step in anticipation (cause control). A child who hasn't experienced the travelator before has to adjust their step based on how they sense their foot hitting the stationary ground beyond the travelator (error control).
+
+The endogenous reading of cause control also allows for a deeper understanding of Conant and Ashby's notion of `model'. 
+A policy that acts directly on the history is error-controlled, yet the agent may instead act on a \emph{belief} inferred from this history.
+This belief predicts the hidden state and the regular disturbances, so from its internal view the policy can counter the prediction as if it directly read the cause.
+
+If we design a robot to walk on ice, then correcting its balance after a slip is error control, but choosing its next step from the history of the friction it sensed in recent steps is cause control. It is acting on a prediction of the friction that causes the slip. Seeing the ice ahead is reading the cause before it enters the gait just as the adult sees the end of the travelator and similiarly adjusts their gait. 
 The simplest optimal policy thus factors through the belief, and therefore the belief must be a model in the sense of \citet{Conant-good70}.
 
 \begin{tcolorbox}[colback=gray!4, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
@@ -122,7 +124,7 @@ This is governed by the \textit{law of requisite variety} \citep{Ashby-introduct
 The law requires an agent to have sufficient complexity to counteract that of the world and attain a global optimum.
 Conversely, an agent that is too simple sits below this bound and effectively coarse-grains the outcome law.
 Both parts matter because entropy depends on the space it is measured on, which is set by the environment, the goal, the agent specification, and their interplay.
-We thus formulate our primary objective as the entropy of the outcome law against a goal measure, as given by the theorem below.
+We formulate the primary objective as the entropy of the outcome law against a goal measure, as given by the theorem below.
 \begin{theorem}[The good regulator criterion for RL]
 \label{thm:criterion}
     Let $\nu \ll \lambda$ be a goal and a base measure on $\Zcal$ with $\psi_\# \occ \ll \nu, \forall \pi$, and let $Y = \hat\psi(\hat b, A)$ be the agent's outcome prediction from an approximate belief $\hat b$ on a space $\Ycal$ with reference $\rho$ such that $\E_\pi[\delta_Y] \ll \rho$ and $H_\rho(Y)$ is finite, $\forall \pi$, consistent in that $Z \mid Y \sim \iota(Y)$ for a fixed $\iota\colon \Ycal \to \Delta(\Zcal)$.
