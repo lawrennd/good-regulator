@@ -2,16 +2,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section[Introduction]{Introduction}\label{sec:intro}
 
-The deployment of autonomous agents is accelerating, from software agents acting in cyberspace \citep{Jimenez-swebench24,Yang-sweagent24,Zhang-cybench25} to robots and self-driving cars \citep{Kober-reinforcement13,Kiran-deep22}.
-Reinforcement learning (RL) is a key ingredient for such agents, yet efficient and reliable algorithms remain an open problem.
-Every RL algorithm abstracts the world through assumptions, such as a Markov state, a given reward or a stationary environment, yet real systems tend to break several of these assumptions simultaneously \citep{Dulac-Arnold-challenges21}.
-So far, most of RL builds on the dynamic programming foundation of \citet{Bellman-dynamic57} or on policy gradients \citep{Williams-simple92,Sutton-policy00}, and each broken assumption has met extensions that increase algorithm complexity to counter that of the world.
-As RL scales up to the real world, this complexity compounds and it becomes increasingly important to revisit ideas and ask which recipes give effective but also more manageable solutions for when assumptions break.
+As the deployment of autonomous agents becomes more widespread, from software agents acting in cyberspace \citep{Jimenez-swebench24,Yang-sweagent24,Zhang-cybench25} to robots and self-driving cars \citep{Kober-reinforcement13,Kiran-deep22}, our methods for training and constraining such agents are necessarily being subject to more widespread consideration \citep{}.
+Reinforcement learning (RL) techniques are often deployed to improve performance in a particular domain, yet how to deploy RL in an efficient and reliable manner remains an open question.
+Reinforcement learning algorithms abstract the world through assumptions, for example a Markovian state space, a specified reward function, or a  or a stationary environment. In practice real systems tend to break several of these assumptions simultaneously \citep{Dulac-Arnold-challenges21}.
+The mathematical foundations of RL rely on dynamic programming foundation of \citet{Bellman-dynamic57} or policy gradients \citep{Williams-simple92,Sutton-policy00}. When assumptions are broken the communities response is to provide  extensions that increase algorithm complexity to counter that of the domain in which the model is deployed. However, as the applicability of RL extends and AI agents are given more involved tasks this complexity compounds making it difficult to understand how these extensions are helping (or perhaps hindering) the underlying algorithm. With this in mind we seek alternative perspective that supports us when we revisit ideas. The hope is that these perspectives help us ask which recipes give effective, more manageable solutions as the complexity of the deployment increases.
 
 
-The good regulator of \citet{Conant-good70} is such an alternative recipe from cybernetics that frames control as both an objective and a modelling problem.
-A regulator acts on a system so as to leave minimal entropy in an outcome law.
-Conant and Ashby argue that the simplest regulator that achieves this must be a model of that system.
+The good regulator of \citet{Conant-good70} provides such an alternative perspective. It originates in the domain cybernetics (also the origin field for neural networks). It frames control as both an objective and a modelling problem. From the \citeauthor{Conant-good70} perspective a regulator acts on a system so as to leave minimal entropy in an outcome law.
+They argue that the simplest regulator that achieves this must be a model of that system.
 This recipe thus asks for the coarsest map $\pi$ from states to actions that minimises this entropy.
 An overly abstract model merges states the outcome depends on and leaves residual entropy, while an overly granular model adds nothing yet at worst adds variance.
 

@@ -4,11 +4,11 @@
 \label{sec:objective}
 
 
-The good regulator of \citet{Conant-good70} is a cybernetic take on control that formulates regulation as counteracting arbitrary disturbances to achieve desirable outcomes over a distribution of states (Figure~\ref{fig:oneshot}).
+The good regulator of \citet{Conant-good70} is a cybernetic perspective on control that formulates regulation as counteracting arbitrary disturbances to achieve desirable outcomes over a distribution of states (Figure~\ref{fig:oneshot}).
 The paper is perhaps best known for its aphorism ``\textbf{every good regulator of a system must be a model of that system}'', which imposes a necessary condition for the simplest optimal regulator to represent the system it regulates.
-This modelling condition is a consequence of the surrounding framework, which is a useful theoretical frame that overlaps in some parts, and diverges in others, from the concepts we usually deal with in reinforcement learning (RL).
-Therefore, this section adapts the good regulator recipe to modern RL by interpreting the underlying statements of good regulator to explicit RL machinery.
-The resulting object is a modelling recipe and optimization objective compatible with convex RL \citep{Zahavy-reward21}, from which the following sections derive an identifiability condition and algorithm to find general policies.
+This modelling condition is a consequence of the surrounding framework. In this paper we use that framework as a theoretical foundation that overlaps in some parts, and diverges in others, from the concepts more usually encountered in reinforcement learning (RL).
+We adapt the good regulator recipe to modern RL by re-interpreting the underlying statements of good regulator and demonstrating their corresopndence to well-known RL machinery.
+This framing provides us with a modelling recipe and optimization objective compatible with convex RL \citep{Zahavy-reward21}. The perspecitve allows us to  derive an identifiability condition and an algorithm to find general policies.
 Proofs are in Supp.~\ref{sup:proofs}.
 
 
@@ -107,6 +107,17 @@ The second, and more involved, part is what an agent can at best capture of the 
 % \end{definition}
 % Affordances are thus conceptually similar to the set of admissible occupancies $\Occ$ as they induce the set of outcome laws that the agent can reach.
 % We introduce the term to impose structure on the policy class, akin to how the belief does with $\Pi_b \subset \Pi$, so that we can express modelling conditions.
+
+\begin{tcolorbox}[colback=gray!4, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+\small
+\textbf{The Law of Requisite Variety} is a pillar on which much of W. Ross Ashby's thinking was constructed \citep{Ashby-introduction56}. The law lower-bounds the entropy of the outcome, $H(Z)$, through the entropy of the disturbance, $H(D)$ and the capacity of the regulator to respond to that disturbance through action, $I(D; A)$, the relationship is
+\[
+H(Z) \ge H(D) - I(D; A).
+\]
+It tells us that the agent must have sufficient complexity to counteract the disturbance to obtain the optimum.
+\end{tcolorbox}
+
+
 This is governed by the \textit{law of requisite variety} \citep{Ashby-introduction56}, which lower-bounds the entropy of the outcome with that of the disturbance and what control reduces, $H(Z) \ge H(D) - I(D; A)$.
 The law requires an agent to have sufficient complexity to counteract that of the world and attain a global optimum.
 Conversely, an agent that is too simple sits below this bound and effectively coarse-grains the outcome law.
