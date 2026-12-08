@@ -48,6 +48,19 @@ They leave the stochastic case and a measure of how trivial the attributed model
 \add{At $\lambda_A = 0$ the reward $\ln d_k$ is $-\infty$ off the support of $d_k$, so every deterministic policy is a fixed point of an exact refit, which mixing a high-entropy law into the refit removes.}
 \add{For $Z = (S,A,S')$ the identity gains the transition noise $\E_{\occ}[H(P(\cdot \mid S,A))]$ with a positive sign, so the criterion charges for noise, whereas exact inference backs up $\log \E[e^{V}]$ and is optimistic about it \citep[Sec.~2.3]{Levine-reinforcement18}, and the variational form with fixed dynamics restores the expected backup and is neutral \citep[Sec.~3.1]{Levine-reinforcement18}.}
 
+\intent{\add{Stub, 2026-11-27, paragraph on fixed points, grounding and abstraction, from the chat of this date.
+Our fixed point $(\pi^\star, q^\star)$ with a non-empty confusing set is a self-confirming equilibrium \citep{Fudenberg-selfconfirming93} of one agent against nature, its beliefs are correct on the path of $\pi^\star$ and may be wrong off it.
+The consistent set of Def.~\ref{def:confusing} relates to the Berk--Nash equilibrium of \citet{Esponda-berknash16}, where beliefs sit on the KL minimisers given the agent's own strategy, so a coarse model is consistent with its best fit and not with a true parameter.
+Merging of opinions \citep{Blackwell-merging62} explains why the learner cannot see the dark room, since forecasts become correct along the realised path when the truth has prior mass \citep{Kalai-rational93} and only there.
+\citet{Leike-bad15} construct a prior under which a Bayes-optimal agent never explores, the dark room by prior.
+These works characterise the fixed points, and Theorem~\ref{cor:residual} adds the information needed to leave them.
+\citet{Esponda-equilibrium21} define the equilibrium for an MDP with the KL weighted by the stationary state--action law of the agent's own strategy, note that beliefs can stay incorrect for lack of experimentation, and refine it with a floor $\sigma(a \mid s) \ge \varepsilon$ on action probabilities taken to zero, the antecedent of our floors, with no rate or information bound (arXiv version read, 2026-11-27).
+Consistency under a coarse model is with the best fit \citep{Berk-limiting66}, abstract only read.
+Still to check, Esponda and Pouzo's later paper on Berk--Nash rationalisability.
+Bisimulation \citep{Givan-equivalence03} is stricter than our equivalence, which only asks for the same $\Pi^\circ$ under the criterion and affordances, so our quotient is coarser, to be shown.
+Affordances follow \citet{Gibson-ecological79}, a property of the pair of agent and environment, formalised as the map from policies to outcome laws, while \citet{Khetarpal-what20} define a set of state--action pairs where an intended next-state law is met within a tolerance, which relates to our grounding and is not our definition.
+Requisite variety has two readings on one chain from hypothesis to history to memory to policy, $R(\delta) \le I(W;\pi^\star) \le I(W;\text{memory}_\tau) \le I(W;X_\tau)$, epistemic on the data and structural on the representation, and Ashby's $H(Z) \ge H(D) - I(D;A)$ has the same form.}}
+
 \intent{Discussion: which outcome to regulate as the abstraction question; limits; outlook.}
 
 \paragraph{\add{Conclusion.}}
@@ -59,3 +72,8 @@ They leave the stochastic case and a measure of how trivial the attributed model
 \add{A miscalibrated or too coarse model may sit below requisite variety and reach a dark room that the test cannot see, and the floor is sharpened only for a stationary hypothesis and not for the latent state.}
 \add{We leave these cases and a sufficient floor to future work.}
 \add{Which outcome to regulate remains the designer's abstraction choice, one the criterion takes as given rather than makes.}
+\intent{\add{Stub, 2026-11-27, for the conclusion.
+State that the fixed point of the recipe is a self-confirming equilibrium of one agent against nature, and that Theorem~\ref{cor:residual} prices the way out.
+State as a limitation that the ambiguity term $H_\rho(Y \mid Z)$ is not split or estimated, it is absorbed when the outcome law is scored on $\Zcal$ through $\iota$.
+State that the internal model is left abstract, any memory of the history with heads $\hat q$, $\iota$, $\hat b$ and a forecast of $Z$, and how it organises itself is future work.
+Replace ``miscalibrated or too coarse'' by consistency with the best fit under the coarse-graining.}}

@@ -10,13 +10,13 @@ Second, the floors on $P$\del{, $\kappa$} and $S$ are linear in $d$, since each 
 Third, the hinge has the exact dual $-\lambda \min(u, c) = \max_{\mu \in [0,\lambda]} [-\mu u - (\lambda - \mu) c]$.
 Together,
 \begin{equation}
-  \min_{q}\ \min_{\pi}\ \max_{\mu \in [0,\lambda]}\ \E_{\occ}\Big[ r_q - \sum_i \mu_i r_i \Big] - \sum_i (\lambda_i - \mu_i)\, c_i,
+  \min_{q}\ \min_{\pi}\ \max_{\xi \in [0,\lambda]}\ \E_{\occ}\Big[ r_q - \sum_i \xi_i r_i \Big] - \sum_i (\lambda_i - \xi_i)\, c_i,
   \label{eq:game}
 \end{equation}
 where the inner min--max is a constrained MDP with the Gibbs cost and multiplier-weighted information rewards, the Fenchel game of convex reinforcement learning with the entropy taken out by majorisation.
-The multiplier $\mu_i$ rises while floor $i$ is violated and falls to zero once it is slack, which is the sequence of Section~\ref{sec:pomdp} as a dual dynamic.
+The multiplier $\xi_i$ rises while floor $i$ is violated and falls to zero once it is slack, which is the sequence of Section~\ref{sec:pomdp} as a dual dynamic.
 The action floor $I_A$ is concave rather than linear in $d$ and enters through its variational form, which we leave open and set $\lambda_A = 0$ throughout.
-\add{Kept exact rather than majorised, it still leaves each round a majoriser, since the round objective is $\Lcal(\pi) + \KL(p_\pi \,\|\, q_k) \ge \Lcal(\pi)$ with equality at $\pi_k$, and with the action floor the inner step is the entropy regularised MDP of \citet{Neu-unified17} at temperature $\mu_A$, solved by soft dynamic programming.}
+\add{Kept exact rather than majorised, it still leaves each round a majoriser, since the round objective is $\Lcal(\pi) + \KL(p_\pi \,\|\, q_k) \ge \Lcal(\pi)$ with equality at $\pi_k$, and with the action floor the inner step is the entropy regularised MDP of \citet{Neu-unified17} at temperature $\xi_A$, solved by soft dynamic programming.}
 Any solver fits the inner step, exact dynamic programming, planning, or a policy gradient, and the outer step refits $q_k = p_{\pi_k}$.
 \add{Unlike convex RL we do not average the iterates, since for a concave criterion the tangent lies above it, so each best response already descends, and averaging would mix deterministic policies and raise the outcome entropy.}
 Theorem~\ref{thm:criterion} says the regulator is deterministic in the belief, so the method plans on the belief with the information rewards computed exactly from the posterior, and Thompson sampling, which replaces the information reward by a posterior draw, is a baseline rather than the method.

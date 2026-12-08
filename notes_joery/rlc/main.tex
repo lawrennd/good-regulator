@@ -7,7 +7,6 @@
 \usepackage{rlj}           % submission (anonymous)
 % \usepackage[accepted]{rlj} % camera-ready
 \let\origaddcontentsline\addcontentsline % rlj.sty disables contents entries, kept for the supplementary
-% \usepackage[preprint]{rlj} % de-anonymised preprint
 
 \usepackage{amssymb}
 \usepackage{mathtools}
@@ -76,7 +75,7 @@ $^{2}$\textbf{Computer Laboratory, University of Cambridge, Cambridge, United Ki
 }
 
 \contribution{
-    We state Conant and Ashby's good regulator as a reinforcement-learning objective, the entropy $\min_\pi H_\nu(Z)$ of the event law over the occupancy, and show that variance MDPs, homeostatic RL and surprise minimisation are special cases or relaxations of it.
+    We state Conant and Ashby's good regulator as a reinforcement-learning objective, the entropy $\min_\pi H_\nu(Z)$ of the event law over the occupancy.
     }
     {
     The criterion is stated as ergodic sensory entropy by \citet{Friston-free12c} and minimised open loop by \citet{Adurthi-minimum14}.
@@ -129,6 +128,7 @@ On simple reward-free, deep-exploration, and continuous control tasks we confirm
 \end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}} % main-matter sections stay out of the supplementary table of contents (2026-11-27)
 \input{sections/intro}
 \input{sections/preliminaries}
 \input{sections/objective}
@@ -144,7 +144,9 @@ On simple reward-free, deep-exploration, and continuous control tasks we confirm
 \beginSupplementaryMaterials
 \appendix
 \let\addcontentsline\origaddcontentsline
-\tableofcontents
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage
 \input{sections/supplementary}
 
 \end{document}

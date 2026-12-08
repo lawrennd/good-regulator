@@ -16,12 +16,12 @@ In general, an algorithm must therefore learn the model components $\hat b$, $\h
 As every term of Eq.~\eqref{eq:classes} is a functional of the $Y$ law, $\hat q$ is linked to the outcome space $\Zcal$ through $\iota$.
 In theory $\hat q$ is determined by the model and the policy, so a separate estimate only amortises internal computation.
 This amortisation is still part of the learner's affordances under Definition~\ref{def:affordances}, since under bounded reasoning $\hat q$ is bottlenecked by its class and capacity.
-This structure and imposed modelling conditions serve as the main algorithm principles.
+This structure and its imposed modelling conditions serve as the main algorithm principles.
 
 However, plugging these estimates naively into the iteration for Eq.~\eqref{eq:gibbs_criterion} introduces the dark room problem \citep{Friston-dark12}.
 This means that the policy moves to a stable state where nothing happens, or the learner collapses the representation into a `dark' stable state.
-The first cause was a criterion that is indifferent among such stable states, which \S\ref{sec:objective} already resolved through the goal measure $\nu$ that reassigns volume to the desired outcomes.
-The second cause and the focus of this section is identifiability.
+The first problem was a criterion that is indifferent among such stable states, which \S\ref{sec:objective} already resolved through the goal measure $\nu$ that reassigns volume to the desired outcomes.
+The second problem and the focus of this section is identifiability.
 This is a typical RL pathology of finite data at both levels, since the policy and the learner minimise the same objective that is unobserved past the policy's data.
 This section addresses it through empowerment at each level, this entails a mutual information (MI) term that the entropy criterion of Eq.~\eqref{eq:gibbs_criterion} minimises by default.
 We bound the empowerment terms at a floor such that the regulator keeps an exploration budget until its models are grounded and an optimal policy is found.
@@ -29,11 +29,11 @@ We connect the empowerment terms to Bayesian exploration and active perception.
 
 \paragraph{Identifiability and the MI-constrained program.}
 Assume the iteration of Eq.~\eqref{eq:gibbs_criterion} has converged to a fixed point $(\pi^\star, q^\star)$, where $\pi^\star$ minimises the entropy of the outcome law $q^\star$ that its endogenous cause-control model predicts.
-To define identifiability, we ask which environments are consistent with this model under $\pi^\star$, which means that they produce the same outcome law $q^\star$ under the policy up to an $\varepsilon_q,\varepsilon_\pi \ge 0 $ tolerance.
-Such environments are thus indistinguishable in terms of entropy.
+To define identifiability, we ask which environments are consistent with this model under $\pi^\star$, which means that they produce the same outcome law $q^\star$ under the policy up to a tolerance $\varepsilon_q \ge 0$.
+Such environments are indistinguishable in terms of entropy up to $\varepsilon_\pi \ge 0$.
 \begin{definition}[Confusing and consistent set]
 \label{def:confusing}
-    Let $d^{\pi}_\theta$ be the occupancy of $\pi$ in a (reward-free) POMDP $\theta$ as defined by $(P, \omega, \rho_0)$ of \S\ref{sec:prelim}.
+    Let $d^{\pi}_\theta$ be the occupancy of $\pi$ in a (reward-free) POMDP $\theta$ as defined by $(P, p_{\mathcal O}, \rho_0)$ of \S\ref{sec:prelim}.
     The consistent set of a fixed point $(\pi^\star, q^\star)$ is $\Theta(\pi^\star) = \{ \theta : \KL(\psi_\# d^{\pi^\star}_\theta \,\|\, q^\star) \le \varepsilon_q \}$, and its confusing set is $\Theta_c(\pi^\star) = \big\{ \theta \in \Theta(\pi^\star) \;:\; \pi^\star \notin \Pi^\circ(\theta) \big\}$, where $\Pi^\circ(\theta) = \{ \pi : H_\nu(\psi_\# d^{\pi}_\theta) \le \inf_{\pi'} H_\nu(\psi_\# d^{\pi'}_\theta) + \varepsilon_\pi \}$ are the regulators within $\varepsilon_\pi \ge 0$.
 \end{definition}
 We say that the solution to our good regulator recipe is optimal up to $\varepsilon_\pi$ when a fixed point $(\pi^\star, q^\star)$ satisfies $\Theta_c(\pi^\star) = \emptyset$.
@@ -43,33 +43,46 @@ Due to the coarse-graining of $\hat q$, $\Theta(\pi^\star)$ need not be a single
 
 We now structure the entropy criterion of Eq.~\eqref{eq:classes} over the variables that generate an outcome, so that we can relate these to the confusing set.
 Since the regulator never perfectly observes the environment $\theta$ or its state $S$ in a POMDP, our structure follows from the error-control to cause-control insight from \S\ref{sec:objective} to impose the model structure.
-The variable that generate an outcome are exactly the regulator's affordances under Def.~\ref{def:affordances}.
+The variables that generate an outcome are the regulator's affordances under Def.~\ref{def:affordances}.
 For the policy these follow from the history $X$ and its action $A$, which together generate the prediction $Y$ with law $\hat q$.
 For the learner these are its criterion-relevant estimates, where the approximate belief $\hat b$ of Theorem~\ref{thm:criterion} gives the law over both a latent state $\hat S$ and a hypothesis $\hat\theta$ over the components $\hat P$, $\hat\psi$ and $\iota$, which track $S$ and $\theta$.
-These items only need to satisfy the criterion such that $\hat\theta$ need not identify the full environment $(P, \omega, \rho_0)$.
+\add{We write $M$ for the learner's internal model, any latent of its own generative model such that $(M, A)$ fixes its law of the outcome, with $M = (\hat\theta, \hat S)$ as our factorisation.}
+These items only need to satisfy the criterion such that $\hat\theta$ need not identify the full environment $(P, p_{\mathcal O}, \rho_0)$. % observation kernel was \omega until 2026-11-30
 To structure the criterion over these variables we need a regularity condition, this is stated by the assumption below.
 \begin{assumption}[Finite resolution]
     \label{ass:kernel}
-    The prediction $Y$ given $(X,A)$ has a density against $\rho$ and the outcome $Z$ given $(\hat S, \hat\theta, A)$ has a density against $\lambda$, both with finite entropy.
+    The prediction $Y$ given $(X,A)$ has a density against $\rho$ and the outcome $Z$ given \del{$(\hat S, \hat\theta, A)$}\add{$(M, A)$} has a density against $\lambda$, both with finite entropy.
 \end{assumption}
 Thus, the regulator must predict at a finite resolution to prevent infinite entropies for deterministic predictions on continuous $\Ycal$.
 The chain rule of MI over all variables gives the following proposition.
-\begin{proposition}[Entropy criterion decomposition]
+\begin{proposition}[Entropy decomposition]
     \label{prop:split-pomdp}
-    The predictive and residual of Eq.~\eqref{eq:classes} split as
+    The predictive, residual, and ambiguity terms of Eq.~\eqref{eq:classes} split \add{over the history, the action and the internal model} as
+    % \begin{center}
+    %   \del{$H_\rho(Y) = I(X;Y) + I_A(A;Y \mid X) + H_\rho(Y \mid X,A),$}\\
+    %   \del{$H_\rho(Y \mid Z) = I(X;Y \mid Z) + I(A;Y \mid X,Z) + H_\rho(Y \mid X,A),$}\\
+    %   \del{$H_\lambda(Z \mid Y) = I_Y(X,A;Z \mid Y) + I_M(M;Z \mid X,A) + H_\lambda(Z \mid M,A).$}
+    % \end{center}
     \begin{equation} \label{eq:split-pomdp}
     \setlength{\belowdisplayskip}{0pt}
     \begin{aligned}
-      H_\rho(Y) &= I(X;Y) + I_A(A;Y \mid X) + H_\rho(Y \mid X,A), \\
-      H_\lambda(Z \mid Y) &= I_Y(X,A;Z \mid Y) + I_{\hat\theta}(\hat\theta;Z \mid X,A) + I_{\hat S}(\hat S;Z \mid X,A,\hat\theta) + H_\lambda(Z \mid \hat S,\hat\theta,A).
+      \add{H_\rho(Y) - H_\rho(Y | Z) + H_\lambda(Z | Y)} &\add{{}= I(X;Z) + I(A;Z | X) + I_M(M;Z | X,A) + H_\lambda(Z | M,A),} \\
+      \add{I(A;Z | X)} &\add{{}= H(A | X) - H(A | X,Z) \;\ge\; I_A(A;Y | X) - I(A;Y | X,Z),} \\
+      \add{I_M(M;Z | X,A)} &\add{{}= H_\lambda(Z | X,A) - H_\lambda(Z | M,A) = \E\big[\KL\big(p(Z | M,A) \,\|\, p(Z | X,A)\big)\big].}
     \end{aligned}
     \end{equation}
 \end{proposition}
-Proposition~\ref{prop:split-pomdp} splits the criterion over the policy (top) and the learner (bottom) regulators.
+\del{Proposition~\ref{prop:split-pomdp} splits the criterion over the policy (top) and the learner (bottom) regulators.}
+\add{The first line of Proposition~\ref{prop:split-pomdp} splits the criterion into the regulation $I(X;Z)$, the empowerment $I(A;Z \mid X)$, the learner empowerment $I_M$ and the noise of the world.}
+\add{The second line writes the empowerment as the entropy of the policy minus that of the policy tilted by the outcome, $p(A \mid X,Z)$, which a classifier of the action from the outcome estimates from below without decoding.
+Here $Z$ is the outcome of the current step, which enters the history only at the next one.
+Its lower bound is the internal empowerment $I_A$, which the agent computes before the outcome, minus its share of the ambiguity, and equals $I(Y;Z \mid X)$ with gap $I(A;Z \mid X,Y)$.
+The third line writes the learner empowerment as the entropy of the outcome under the learner's forecast minus that under each value of the internal model, both of which a log-loss on outcomes estimates, or equally as the expected divergence of each model's outcome law from the forecast, which averages them.}
+\add{For $M = (\hat\theta, \hat S)$ the chain rule gives $I_M = I_{\hat\theta}(\hat\theta;Z \mid X,A) + I_{\hat S}(\hat S;Z \mid X,A,\hat\theta)$, and this term is taken under the learner's forecast of $Z$.}
 To digest the terms, the policy splits into a regulation term $I(X;Y)$, an empowerment term $I_A$ \citep{Klyubin-all05}, and the irreducible noise of the coarse-graining $H_\rho(Y \mid X,A)$.
 The empowerment relates to an endogenous action-collapse split if we observe $I_A = H(A \mid X) - H(A \mid X, Y)$, where the first term is the policy stochasticity and the second is the entropy of the posterior policy $p(A \mid X, Y)$ conditioned on the outcome $Y$.
 This latter term specifically relates to inverse dynamics of sensorimotor world models \citep{Ivashkov-smwm26} and soft-optimal policies from control as inference \citep[see \S\ref{sec:related},][]{Levine-reinforcement18}.
-The learner splits equivalently over $\Zcal$ rather than $\Ycal$, into a regulation term $I_Y$ that compresses the outcome prediction from the history, the empowerment terms $I_{\hat\theta}$ and $I_{\hat S}$, and the irreducible noise $H_\lambda(Z \mid \hat S,\hat\theta,A)$.
+The learner splits equivalently over $\Zcal$ rather than $\Ycal$, into a \del{regulation}\add{grounding} term $I_Y$ \add{$= \E\big[\KL\big(p(Z \mid X,A) \,\|\, \iota(Y)\big)\big]$} that compresses the outcome prediction from the history, the empowerment terms $I_{\hat\theta}$ and $I_{\hat S}$, and the irreducible noise \del{$H_\lambda(Z \mid \hat S,\hat\theta,A)$}\add{$H_\lambda(Z \mid M,A)$}.
 The irreducible noise on the learner level is the actual irreducible entropy floor of the world.
 The learner-empowerment terms connect to the information gain of Bayesian exploration \citep{MacKay-informationbased92} for $I_{\hat\theta}$ and active perception \citep{Bajcsy-active88} for $I_{\hat S}$.
 The combined MI gives $I_{\hat\theta} + I_{\hat S} = \E_{\occ}\big[\KL\big(p(\hat\theta,\hat S \mid X,A,Z) \,\|\, p(\hat\theta,\hat S \mid X,A)\big)\big]$, which describes how much an observed outcome is expected to move the belief $\hat b(\hat \theta, \hat S)$.
@@ -78,19 +91,19 @@ However, as mentioned before, the current criterion drives all terms of Proposit
 
 
 We therefore impose the empowerment terms of Eq.~\eqref{eq:split-pomdp} as explicit constraints on the criterion, $\min_\pi H_\nu(\psi_\#\occ)$ subject to a floor $I_i \ge c_i, i \in \{A, \hat\theta, \hat S\}$.
-For $\mu_i \ge 0$, Eq.~\eqref{eq:gibbs_criterion} admits the Lagrangian
+For $\xi_i \ge 0$, Eq.~\eqref{eq:gibbs_criterion} admits the Lagrangian
 \begin{equation} \label{eq:lagrangian}
-  \min_\pi \min_q \max_{\mu \ge 0} \; -\E_{Z \sim \psi_\#\occ}\big[\ln \tfrac{\dd q}{\dd\nu}(Z)\big] - \sum\nolimits_{i} \mu_i \big(I_i - c_i\big).
+  \min_\pi \min_q \max_{\xi \ge 0} \; -\E_{Z \sim \psi_\#\occ}\big[\ln \tfrac{\dd q}{\dd\nu}(Z)\big] - \sum\nolimits_{i} \xi_i \big(I_i - c_i\big).
 \end{equation}
-This again reuses the convex RL machinery of \S\ref{sec:prelim} by holding $q$ and $\mu$ fixed in the outer problem to obtain a conventional RL problem.
-The information terms act as bonuses weighted by $\mu$ next to the reward $\ln \tfrac{\dd q}{\dd\nu}(Z)$, which preserve exploration and policy stochasticity at the cost of increased entropy.
+This again reuses the convex RL machinery of \S\ref{sec:prelim} by holding $q$ and $\xi$ fixed in the outer problem to obtain a conventional RL problem.
+The information terms act as bonuses weighted by $\xi$ next to the reward $\ln \tfrac{\dd q}{\dd\nu}(Z)$, which preserve exploration and policy stochasticity at the cost of increased entropy.
 They are also similar to the expected free energy \citep{Friston-active15}, which uses fixed weights for the learner bonuses, whereas ours are a constraint derived from the criterion.
 The final steps are then choosing $c_i$ so that we converge to an optimal regulator, and an algorithm for Eq.~\eqref{eq:lagrangian}.
 
 
 \paragraph{Necessary empowerment floors.}
 To partly give guidance to choosing $c_i$, we first show that the learner's belief $\hat b(\hat\theta, \hat S)$ contracts at an expected pace bounded by its empowerment terms $I_{\hat\theta} + I_{\hat S}$.
-The belief summarises all of the regulator's affordances, since we assume that every (amortised) estimate computed from the history, such as $\pi$, $\hat q$ or $\iota$, passes through it and so these cannot concentrate faster than the belief itself.
+The belief summarises all of the regulator's affordances, since \del{we assume that} every (amortised) estimate \del{computed from the history}, such as $\pi$, $\hat q$ or $\iota$, \del{passes through it}\add{is a function of the history} and so these cannot concentrate faster than the belief itself.
 Overload the history $X_{t+1} = (X_t, A_t, Z_t)$ to observe outcomes and write the joint belief as the posterior under the learner's own model over the hyperstate $(\hat\theta_t, \hat S_t)$.
 Taking expectations under the learner's generative model, belief contraction obeys a conservation law.
 \begin{proposition}[Information conservation]\label{prop:budget}
@@ -104,7 +117,7 @@ Taking expectations under the learner's generative model, belief contraction obe
 \end{proposition}
 It shows that in order to reduce the entropy of the internal hyperstate from $D_0$ to $D_\tau \le d$, the empowerment on the l.h.s.\ needs to be at least the reduction $D_0 - d$, accounting for the entropy $\E[\tau]\,\bar\Delta$ injected by nonstationarity of the hyperstate.
 Thus, in order to resolve the entropy down to $d$ we need $c_{\hat\theta} + c_{\hat S} \ge (D_0 - d)/\E[\tau] + \bar\Delta$.
-Rearranged as $D_\tau \ge D_0 + \E[\tau]\,\bar\Delta - \E[\tau]\,(I_{\hat\theta} + I_{\hat S})$, this turns into a requisite variety inequality \citep{Ashby-introduction56} with the learner as the regulator, the remaining hyperstate entropy is at least the disturbance's minus entropy gathered by the learner \citep{Touchette-information00,Touchette-information04}, note that an approximate learner increases drift $\bar\Delta$.
+Rearranged as $D_\tau \ge D_0 + \E[\tau]\,\bar\Delta - \E[\tau]\,(I_{\hat\theta} + I_{\hat S})$, this turns into a requisite variety inequality \citep{Ashby-introduction56} with the learner as the regulator, the remaining hyperstate entropy is at least the disturbance's minus entropy gathered by the learner \citep{Touchette-information00,Touchette-information04}, note that \del{an approximate learner}\add{a learner that forgets} increases drift $\bar\Delta$.
 The criterion however, does not need full contraction, $d \rightarrow 0$, so long as some fixed point $(\pi^\star, q^\star)$ is not a dark room.
 \begin{theorem}[Learner requisite variety]
 \label{cor:residual}
@@ -121,6 +134,7 @@ The criterion however, does not need full contraction, $d \rightarrow 0$, so lon
     Under a converged belief (whose hypotheses agree on outcomes $Z$ of $\pi^\star$), $\pi^\star$ is uninformative for $\hat\theta$.
 \end{theorem}
 So, to determine whether a converged policy sits in some dark room with error probability at most $\delta$, the empowerment floors $c_{\hat\theta} + c_{\hat S}$ must at least match the per-step requisite variety plus the persistent entropy drift.
+\add{$R(\delta)$ is the requisite variety of identification, and for any memory $m_\tau$ of the history the chain $R(\delta) \le I(W_\tau; \pi^\star) \le I(W_\tau; m_\tau) \le I(W_\tau; X_\tau)$ splits it into a structural link, what the representation retains, and an epistemic link, what the data contain.}
 Supp.~\ref{sup:proof-residual} gives an example procedure to compute Eq.~\eqref{eq:requisite} under the model.
 These floors cannot force gathered information to be about the regulator's criterion, so Eq.~\eqref{eq:requisite} is necessary but not sufficient.
 Moreover, an approximate belief $\tilde b_\tau$ differs from the exact posterior $\hat b_\tau$ invisibly to the learner, so its self-evaluation of the dark-room error has a gap of up to $\mathrm{TV}(\tilde b_\tau, \hat b_\tau)$.

@@ -1,5 +1,188 @@
 % !TEX root =../main.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Glossary}
+\label{sup:glossary}
+
+\begin{table}[h!]
+    \centering\small
+    \caption{Spaces and measures.}
+    \begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+    \toprule
+    Symbol & Meaning & Where \\
+    \midrule
+    $\Scal$, $\Acal$, $\mathcal O$ & State, action and observation sets of the POMDP.
+                                   & \S\ref{sec:prelim} \\
+    $\Zcal$, $\lambda$             & Outcome space and its base measure.
+                                   & \S\ref{sec:prelim} \\
+    $\psi_\# m$                    & Volume-preserving pushforward of a measure $m$ through a map $\psi$.
+                                   & \S\ref{sec:prelim} \\
+    $(\Omega, \mu)$, $J$           & Fine space $\Omega$ with its measure $\mu$, and the map $J$ that coarse-grains $\Omega$ onto the outcome space $\Zcal$.
+                                   & Prop.~\ref{prop:hidden-volume} \\
+    $\nu$                          & Goal measure on $\Zcal$, coarse-grained from the fine space as $\nu = J_\#\mu$, with $\nu \ll \lambda$.
+                                   & Thm.~\ref{thm:criterion} \\
+    $H_m(p)$                       & Entropy of a law $p$ against a base $m$, $H_m(p)=-\int \ln \tfrac{\dd p}{\dd m}\,\dd p$.
+                                   & \S\ref{sec:prelim} \\
+    $r$, $r_\Ycal$                 & Reward as a log volume ratio, $r = -\ln \tfrac{\dd\nu}{\dd\lambda}$, and its mean under the agent's prediction, $r_\Ycal(y) = \E_{Z \sim \iota(y)}[r(Z)]$.
+                                   & Prop.~\ref{prop:alignment} \\
+    $\nu_\beta$, $\beta$           & Goal measure at temperature $\tfrac1\beta$, $\tfrac{\dd\nu_\beta}{\dd\lambda} = \big(\tfrac{\dd\nu}{\dd\lambda}\big)^{\beta}$.
+                                     Raising $\beta$ past a threshold $\beta_0$ moves the minimisers from the dark rooms to the goal through one or more phase transitions.
+                                   & Prop.~\ref{prop:alignment} \\
+    $\Ycal$, $\rho$                & Prediction space of the agent and its reference measure.
+                                   & Thm.~\ref{thm:criterion} \\
+    $G$                            & The ``good set'' of outcomes from \citet{Conant-good70}.
+                                   & Fig.~\ref{fig:oneshot} \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Variables, policies and occupancies.}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+$D$                       & Disturbance that causes the events in the system.
+                          & Fig.~\ref{fig:oneshot} \\
+$S$, $O$, $A$             & Environment state, observation and action.
+                          & \S\ref{sec:prelim} \\
+$X_t$                     & History up to the current observation, without the current action $A_t$.
+                            From \S\ref{sec:pomdp} on it records outcomes, $X_{t+1} = (X_t, A_t, Z_t)$.
+                          & \S\ref{sec:prelim} \\
+$Z = \psi(S,A)$           & Outcome and outcome map.
+                          & \S\ref{sec:objective} \\
+$Y = \hat\psi(\hat b, A)$ & The agent's prediction of the outcome on $\Ycal$.
+                          & Thm.~\ref{thm:criterion} \\
+$\pi$, $\Pi$, $\Pi_b$     & Policy, the history policies and the stationary belief policies.
+                          & \S\ref{sec:objective} \\
+$\occ$, $\Occ$            & Normalised occupancy of $\pi$ and the set of admissible occupancies.
+                          & \S\ref{sec:prelim} \\
+$\psi_\#\occ$             & Outcome law of $\pi$, the object of the criterion $H_\nu(\psi_\#\occ)$.
+                          & Thm.~\ref{thm:criterion} \\
+$\tau$, $\gamma$          & Termination time of a run, with $\E[\tau] = 1/(1-\gamma)$ under a fixed $\gamma$.
+                          & Prop.~\ref{prop:budget} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Model components.}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+$\hat\theta$, $\hat S$ & Hypothesis and latent state of the learner's own model, the hyperstate $(\hat\theta_t, \hat S_t)$.
+                       & \S\ref{sec:pomdp} \\
+$M$                    & Internal model of the learner, any latent of its own generative model such that $(M, A)$ fixes its law of the outcome, with $(\hat\theta, \hat S)$ as one factorisation.
+                       & Prop.~\ref{prop:split-pomdp} \\
+$\hat b$               & Belief of the learner over the hyperstate.
+                       & Thm.~\ref{thm:criterion} \\
+$\tilde b$             & An approximation of the exact posterior $\hat b$.
+                       & \S\ref{sec:pomdp} \\
+$\hat\psi$, $\hat P$   & Prediction map and model dynamics.
+                       & \S\ref{sec:objective} \\
+$\iota$                & Grounding kernel $\Ycal \to \Delta(\Zcal)$, the law of $Z$ given $Y$, fixed under every policy (consistency).
+                       & Thm.~\ref{thm:criterion} \\
+$q$, $\hat q$          & Variational outcome law of Eq.~\eqref{eq:gibbs_criterion} and the learner's estimate of its own outcome law on $\Ycal$.
+                       & \S\ref{sec:pomdp} \\
+$W_t$                  & Finite-valued statistic $f(\hat\theta_t, \hat S_t)$ of the hyperstate.
+                       & Prop.~\ref{prop:budget} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Information terms.}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+Predictive                              & $H_\rho(Y)$, the entropy of the prediction.
+                                        & Eq.~\eqref{eq:classes} \\
+Residual                                & $H_\lambda(Z \mid Y)$, the outcome entropy left given the prediction.
+                                        & Eq.~\eqref{eq:classes} \\
+Goal                                    & $\E\big[\ln \tfrac{\dd\nu}{\dd\lambda}(Z)\big]$, minus the expected reward.
+                                        & Eq.~\eqref{eq:classes} \\
+Ambiguity                               & $H_\rho(Y \mid Z)$, the variation of the prediction that the outcome does not reveal.
+                                        & Supp.~\ref{sup:ambiguity} \\
+$I(X;Y)$                                & Regulation term of the policy.
+                                        & Eq.~\eqref{eq:split-pomdp} \\
+$I_A$                                   & Action empowerment $I(A;Y \mid X) = H(A \mid X) - H(A \mid X,Y)$.
+                                        & Eq.~\eqref{eq:split-pomdp} \\
+$H_\rho(Y \mid X,A)$                    & Resolution of the prediction.
+                                        & Ass.~\ref{ass:kernel} \\
+$I_Y$                                   & $I(X,A;Z \mid Y) = \E\big[\KL\big(p(Z \mid X,A) \,\|\, \iota(Y)\big)\big]$, what the history and action say about the outcome beyond the prediction.
+                                        & Eq.~\eqref{eq:split-pomdp} \\
+$I_{\hat\theta}$, $I_{\hat S}$          & Learner empowerment, $I(\hat\theta;Z \mid X,A)$ and $I(\hat S;Z \mid X,A,\hat\theta)$, whose sum is the expected shift of the belief by an outcome.
+                                        & Eq.~\eqref{eq:split-pomdp} \\
+$H_\lambda(Z \mid \hat S,\hat\theta,A)$ & Irreducible noise under the model.
+                                        & Eq.~\eqref{eq:split-pomdp} \\
+$D_t$                                   & $H(W_t \mid X_t)$, the mean entropy of the belief over $W_t$.
+                                        & Prop.~\ref{prop:budget} \\
+$\bar\Delta$                            & Mean entropy that the transition of $W_t$ injects per step, the drift.
+                                        & Prop.~\ref{prop:budget} \\
+$R(\delta)$                             & Requisite variety of the learner at error level $\delta$, a rate--distortion function.
+                                        & Eq.~\eqref{eq:requisite} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Sets, tolerances and constants.}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+$(\pi^\star, q^\star)$       & Fixed point of the iteration of Eq.~\eqref{eq:gibbs_criterion}.
+                             & \S\ref{sec:pomdp} \\
+$\Theta(\pi^\star)$          & Consistent set, the environments within $\varepsilon_q$ in KL of $q^\star$ under $\pi^\star$.
+                             & Def.~\ref{def:confusing} \\
+$\Theta_c(\pi^\star)$        & Confusing set, the consistent environments in which $\pi^\star \notin \Pi^\circ$.
+                             & Def.~\ref{def:confusing} \\
+$\Pi^\circ(\theta)$          & Regulators within $\varepsilon_\pi$ of the best criterion value in $\theta$.
+                             & Def.~\ref{def:confusing} \\
+$\hat\Theta$, $\hat\Theta_c$ & The same sets over the learner's hyperstates.
+                             & Thm.~\ref{cor:residual} \\
+$\delta$                     & Dark-room error level, $\Pr(\pi^\star \notin \Pi^\circ(W_\tau)) \le \delta$.
+                             & Thm.~\ref{cor:residual} \\
+$c_i$, $\xi_i$               & Empowerment floors and their multipliers, $i \in \{A, \hat\theta, \hat S\}$.
+                             & Eq.~\eqref{eq:lagrangian} \\
+$\bar c_A$, $c_{\min}$       & Initial scale and tempering constant of the action floor.
+                             & \S\ref{sec:pomdp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Concepts.}
+\begin{tabular}{@{}p{0.19\linewidth}p{0.61\linewidth}p{0.14\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+Good regulator          & A policy that minimises the entropy of the outcome law, whose simplest optimum is a model of the system.
+                        & Fig.~\ref{fig:oneshot} \\
+Cause and error control & Acting on the disturbance itself, or on the state it causes.
+                          Error control is cause control on a model of the cause.
+                        & \S\ref{sec:objective} \\
+Affordances             & The effects that the environment permits as a consequence of the agent.
+                        & Def.~\ref{def:affordances} \\
+Consistency             & The law of $Z$ given $Y$ is the fixed $\iota(Y)$ under every policy.
+                        & Thm.~\ref{thm:criterion} \\
+Requisite variety       & The variety a regulator needs to hold the outcome within bounds \citep{Ashby-introduction56}.
+                        & \S\ref{sec:objective} \\
+Dark room               & A stable state that is predictable and achieves nothing, here a fixed point with a non-empty confusing set.
+                        & \S\ref{sec:pomdp} \\
+Empowerment floor       & A lower bound on an information term that keeps an exploration budget.
+                        & Eq.~\eqref{eq:lagrangian} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
 \section{Extended measure-theoretic primer}
 \label{sup:primer}
 Measure theory generalises the notion of counting to volume over mathematical spaces \citep{Billingsley-probability12}.
@@ -126,10 +309,18 @@ Among the vertices that attain $g^\star$ the second term is the same constant, s
 \add{All laws below are those of the occupancy under the regulator's model, with $(\hat S, \hat\theta)$ distributed according to its belief, discounted from $\rho_0$ or its long-run limit where that exists.}
 \add{\emph{Residual.} For any $W$ with $Z$ given $(Y,W)$ dominated by $\lambda$, $H_\lambda(Z \mid Y) - H_\lambda(Z \mid Y,W) = \E\big[\ln \tfrac{\dd p(\cdot \mid Y,W)}{\dd p(\cdot \mid Y)}(Z)\big] = I(W;Z \mid Y)$. Domination holds for every conditioning used below, since each of these laws is a mixture of the laws of $Z$ given $(\hat S,\hat\theta,A)$, which $\lambda$ dominates by assumption.}
 \add{Take $W = (X,A)$, so that $H_\lambda(Z \mid Y) = I(X,A;Z \mid Y) + H_\lambda(Z \mid X,A,Y)$, and $H_\lambda(Z \mid X,A,Y) = H_\lambda(Z \mid X,A)$ because the noise that gives the prediction its finite resolution is private, that is, $Y$ is independent of $Z$ given $(X,A)$.}
+\add{\emph{Ambiguity.} The chain rule of the predictive given $Z$ gives $H_\rho(Y \mid Z) = I(X;Y \mid Z) + I(A;Y \mid X,Z) + H_\rho(Y \mid X,A,Z)$, and the last term is $H_\rho(Y \mid X,A)$ by the same independence.}
 % Old, wrong on continuous $\Ycal$ where $Y$ has a density given $(X,A)$, replaced 2026-11-20: because $Y$ is a function of $(X,A)$ by Theorem~\ref{thm:criterion}.
 % Old, on $(P,S)$, replaced 2026-11-20: The same identity given $(X,A)$ with the chain rule over $(P,S)$ in that order, which does not involve $Y$ by the same independence, gives $H_\lambda(Z \mid X,A) = \bar I_P + \bar I_S + H_\lambda(Z \mid X,A,P,S)$. The law of the outcome is fixed by the pair $(S,A)$, so it is independent of $(X,P)$ given $(S,A)$ and the last term is $H_\lambda(Z \mid S,A)$.
 \add{The same identity given $(X,A)$ with the chain rule over $(\hat\theta,\hat S)$ in that order, which does not involve $Y$ by the same independence, gives $H_\lambda(Z \mid X,A) = I_{\hat\theta} + I_{\hat S} + H_\lambda(Z \mid X,A,\hat\theta,\hat S)$.}
 \add{Under the model the outcome depends on the history only through the latent state and the hypothesis, so it is independent of $X$ given $(\hat S,\hat\theta,A)$ and the last term is $H_\lambda(Z \mid \hat S,\hat\theta,A)$.}
+\add{For a general $M$ the same identity gives $H_\lambda(Z \mid X,A) = I_M + H_\lambda(Z \mid X,A,M)$, the last term is $H_\lambda(Z \mid M,A)$ since $(M,A)$ fixes the learner's law of the outcome, and the chain rule over $M = (\hat\theta,\hat S)$ splits $I_M$ into $I_{\hat\theta} + I_{\hat S}$.}
+\add{\emph{Statement of 2026-12-03.} By Theorem~\ref{thm:criterion} the left side of the first line is $H_\lambda(Z)$, and the chain rule over $(X, A)$ gives $H_\lambda(Z) = I(X;Z) + I(A;Z \mid X) + H_\lambda(Z \mid X,A)$, whose last term is $I_M + H_\lambda(Z \mid M,A)$ by the step above.}
+\add{For the second line, the chain rule in both orders gives $I(A,Y;Z \mid X) = I(A;Z \mid X) + I(Y;Z \mid X,A) = I(Y;Z \mid X) + I(A;Z \mid X,Y)$, and $I(Y;Z \mid X,A) = 0$ by the independence of $Y$ and $Z$ given $(X,A)$, so $I(A;Z \mid X) = I(Y;Z \mid X) + I(A;Z \mid X,Y) \ge I(Y;Z \mid X)$, and $I(A;Z \mid X) = H(A \mid X) - H(A \mid X,Z)$ by definition.}
+\add{The lower bound is $I(A;Y \mid X) - I(A;Y \mid X,Z) = I(Y;Z \mid X) - I(Y;Z \mid X,A) = I(Y;Z \mid X)$ by the symmetry of the three-way information and the same independence, with each mutual information written as a difference of entropies of the action.
+The third line is the step above, $H_\lambda(Z \mid X,A) = I_M + H_\lambda(Z \mid M,A)$, and equals $H(M \mid X,A) - H(M \mid X,A,Z)$, the entropy of the internal model before and after the outcome, by the symmetry of the mutual information.
+The divergence form holds because $p(Z \mid X,A)$ is the average of $p(Z \mid M,A)$ over the law of $M$ given $(X,A)$.}
+\add{The three lines were also checked by enumeration on random finite models.}
 % Removed 2026-11-20, Eq.~\eqref{eq:split-pomdp} no longer shows a grouped form: The grouped form is the same identity with $W = (\hat\theta,\hat S)$ given $(X,A)$.
 \hfill$\square$
 
@@ -145,6 +336,50 @@ Among the vertices that attain $g^\star$ the second term is the same constant, s
 \add{The ratios are densities of the posterior against the prior, which exist almost surely when the mutual information is finite, and both sides are $+\infty$ otherwise.}
 \add{The same three steps with $W = A$, the outcome $Y$ and the conditioning $X$ give $I_A = \E\big[\KL\big(p(A \mid X,Y) \,\|\, \pi(A \mid X)\big)\big] = H(A \mid X) - H(A \mid X,Y)$, so both empowerment terms are the expected shift from a prior to a posterior over an affordance.}
 \hfill$\square$
+
+\intent{\add{Stub, 2026-11-27, a paragraph and table on how each model component enters Eq.~\eqref{eq:split-pomdp} and is grounded, checked numerically on 300 random finite models.
+General latent. For any latent $M$ of the learner's model, $H_\lambda(Z \mid Y) = I_Y + I(M;Z \mid X,A) + H_\lambda(Z \mid X,A,M)$, the last term is $H_\lambda(Z \mid M,A)$ when $M$ screens the history, and $(\hat\theta, \hat S)$ is one factorisation of $M$.
+A function of the history is a statistic and not a latent, its information term is zero.
+Grounding term. $I_Y = \E\big[\KL\big(p(Z \mid X,A) \,\|\, \iota(Y)\big)\big] = I(X,A;Z) - I(Y;Z)$.
+Heads. Each information term is an expected KL from a refined law to one head, $I(X;Y)$ to $\hat q$, $I_A$ to $\pi$, $I_Y$ to $\iota$, and $I_{\hat\theta} + I_{\hat S}$ to $\hat b$, and each head is the Gibbs minimiser of its term.
+Per step of a run, two ladders of log-losses. On the agent's own $y_t$, $-\ln \hat q(y_t)$, $-\ln p(y_t \mid x_t)$ and $-\ln p(y_t \mid x_t,a_t)$, with expected gaps $I(X;Y)$ and $I_A$. On the real $z_t$, $-\ln \iota(z_t \mid y_t)$, $-\ln \hat p(z_t \mid x_t,a_t)$ and $-\ln \hat p(z_t \mid M,a_t)$, with expected gaps $I_Y$ and $I_{\hat\theta} + I_{\hat S}$.
+Which law. The residual line is under the learner's forecast, and equals the true residual when $\hat p(Z \mid x,a)$ is right on the visited pairs, otherwise the scored cross-entropy adds $\E[\KL(p \,\|\, \hat p)]$.
+Normalisation. The pushforward keeps total mass, $\hat q$ must be a probability law for Gibbs' inequality, and $\iota$ a Markov kernel.
+Ambiguity. Predictive minus ambiguity is $I(Y;Z)$, and $H_\rho(Y \mid Z) = H_\rho(Y \mid X,A) + I_Y + I(X,A;Y) - I(X,A;Z)$, so it needs no new term and the two lines of Eq.~\eqref{eq:split-pomdp} overcount by it.
+On $\Zcal$ alone, $H_\lambda(Z) = I(X;Z) + I(A;Z \mid X) + I_{\hat\theta} + I_{\hat S} + H_\lambda(Z \mid \hat S,\hat\theta,A)$.}}
+
+\paragraph{\add{The ambiguity term against the split.}}
+\label{sup:ambiguity}
+\add{Proposition~\ref{prop:split-pomdp} splits the predictive and the residual of Eq.~\eqref{eq:classes} and leaves the ambiguity $H_\rho(Y \mid Z)$ whole.}
+\add{The chain rule over $(X, A)$ given $Z$ splits it into the same three parts as the predictive, each conditioned on the outcome,}
+\begingroup\color{red}
+\begin{align*}
+  \text{predictive} \quad H_\rho(Y) &= I(X;Y) + I(A;Y \mid X) + H_\rho(Y \mid X,A), \\
+  \text{ambiguity} \quad H_\rho(Y \mid Z) &= I(X;Y \mid Z) + I(A;Y \mid X,Z) + H_\rho(Y \mid X,A), \\
+  \text{residual} \quad H_\lambda(Z \mid Y) &= I_Y + I_{\hat\theta} + I_{\hat S} + H_\lambda(Z \mid \hat S,\hat\theta,A).
+\end{align*}
+\endgroup
+\add{The last term of the ambiguity is $H_\rho(Y \mid X,A,Z) = H_\rho(Y \mid X,A)$, since the noise that gives the prediction its finite resolution is private.}
+\add{The ambiguity enters Eq.~\eqref{eq:classes} with a minus sign, so the resolution cancels, and of the regulation and the empowerment only the part that the outcome confirms is left,}
+\begingroup\color{red}
+\begin{align*}
+  H_\rho(Y) - H_\rho(Y \mid Z) &= \big[I(X;Y) - I(X;Y \mid Z)\big] + \big[I(A;Y \mid X) - I(A;Y \mid X,Z)\big] = I(Y;Z), \\
+  I(Y;Z) &= \E\big[\KL\big(\iota(Y) \,\|\, p_Z\big)\big] = \E\big[\KL\big(p(Y \mid Z) \,\|\, p_Y\big)\big] = I(X,A;Z) - I_Y.
+\end{align*}
+\endgroup
+\add{The two brackets sum to $I(Y;Z) \ge 0$, but one of them can be negative on its own.}
+\add{Here $p_Z$ and $p_Y$ are the laws of the outcome and the prediction, and $p(Y \mid Z) \propto \iota(Y)(Z)\, p_Y$ is the Bayes inverse of $\iota$, so the ambiguity needs no head beyond $\hat q$ and $\iota$.}
+\add{Adding the residual, the grounding term $I_Y$ cancels as well and the prediction drops out,}
+\begingroup\color{red}
+\begin{align*}
+  H_\lambda(Z) = I(Y;Z) + H_\lambda(Z \mid Y) = I(X;Z) + I(A;Z \mid X) + I_{\hat\theta} + I_{\hat S} + H_\lambda(Z \mid \hat S,\hat\theta,A).
+\end{align*}
+\endgroup
+\add{The criterion itself therefore charges for regulation and empowerment on the outcome $Z$, and the terms on $Y$ are the regulator's internal account of them.}
+\add{The two lines of Eq.~\eqref{eq:split-pomdp} together exceed $H_\lambda(Z)$ by exactly the ambiguity, the variation of the prediction that the outcome does not reveal, namely $I(X;Y \mid Z)$, $I(A;Y \mid X,Z)$ and the resolution.}
+\add{For a counting $\rho$ the ambiguity is non-negative, so minimising the two lines minimises an upper bound on $H_\lambda(Z)$ that also charges for this unconfirmed variation, and the bound is tight when $Y$ is a function of $Z$.}
+\add{Scoring the outcome law on $\Zcal$ through $\iota$, as in Eq.~\eqref{eq:gibbs_criterion}, absorbs the ambiguity and needs no estimate of it.}
+\add{The identities of this paragraph were checked by enumeration on 400 random finite models.}
 
 % Old proof on $\theta = P$ and prior mass $q$, replaced 2026-11-20:
 % \subsection{Proof of Proposition~\ref{prop:budget}}
@@ -172,7 +407,7 @@ Among the vertices that attain $g^\star$ the second term is the same constant, s
 % \hfill$\square$
 \subsection{Proof of Proposition~\ref{prop:budget}}
 \label{sup:proof-budget}
-Expectations in the proof are taken under the learner's own model, this means that the hyperstates follow from the approximated belief and each outcome follows the model's prediction.
+Expectations in the proof are taken under the learner's own model, this means that the hyperstates follow from \del{the approximated belief}\add{the posterior of the learner's own class} and each outcome follows \del{the model's prediction}\add{the learner's forecast law}.
 Therefore, this is a Bayesian statement about what the learner expects and can at best capture (and does not hold in general under misspecified models).
 We assume that $W_t$ is finite-valued and that the actions and the termination are functions of the history and independent randomness.
 \add{For the identity, a finite-valued $W_t$ means a finite hypothesis class and latent state, and a continuous hypothesis, such as a parameter with a density, is not covered, since the argument below needs the entropy of the belief to change by a bounded amount per step.}
@@ -433,6 +668,13 @@ We do not prove their equivalence and they have no criterion, so the claim is th
 \subsection{Reward through channels, uncertainty and belief}
 \intent{Belief MDPs, Thompson sampling as a baseline, information-directed and value-of-information exploration, open-loop minimum-entropy control of Adurthi et al.}
 
+\subsection{Affordances, abstraction and self-confirming fixed points}
+\intent{\add{Stub, 2026-11-27.
+Affordances. \citet{Gibson-ecological79} defines them as what the environment offers the animal, a fact of both, and we formalise this as the map from policies to outcome laws. \citet{Khetarpal-what20} define an intent as a desired next-state law per action and the affordances as the state--action pairs where it is met within $\varepsilon$ in total variation, a local grounding condition, and their partial models are right only on that set. Discuss the difference, do not equate it with the consistent set.
+Bisimulation. Two states are bisimilar when they give the same reward and the same transition law into bisimilar classes for every action \citep{Givan-equivalence03}. Our equivalence asks only for the same $\Pi^\circ$ under the criterion and the affordances, so it is coarser, to be shown, and what it merges is left to the learner and the environment.
+Self-confirming fixed points. \citet{Fudenberg-selfconfirming93}, \citet{Kalai-rational93}, \citet{Blackwell-merging62}, \citet{Esponda-berknash16} and \citet{Leike-bad15}, with Berk's limit on the KL minimisers under a wrong model as the meaning of consistency under coarse-graining. Leike's thesis proves on-policy value convergence from merging, cite after reading.
+Requisite variety. Ashby's Shannon form under his table assumption, $H(Z) \ge H(D) - I(D;A)$, against Theorem~\ref{cor:residual}, and the chain $R(\delta) \le I(W;\pi^\star) \le I(W;\text{memory}_\tau) \le I(W;X_\tau) \le$ the budget of Proposition~\ref{prop:budget}, with the forgetting term as the gap between the structural and the epistemic link.}}
+
 \subsection{Representation and multiple regulators}
 \intent{What a regulator must represent, the criteria ladder of Ni et al., observation-predictive, self-predictive and $Q^\star$-irrelevant, against sufficiency, closure and necessity; forward-backward representations of Touati and Ollivier as the amortised form, since each round of \eqref{eq:game} is RL with the reward $-\ln \tfrac{\dd\hat q_k}{\dd\nu}$ and needs only the embedding $z_k = \E_\rho[\ln \hat q_k(Z)\, B(Z)]$ when $\ln \hat q_k$ lies in the span of $B$, so $B$ is sufficient for every reward the regulator generates; plain FB contains our deterministic optimum, soft FB of Bagatella et al.\ the soft rounds at $\lambda_A > 1$; multiple regulators and the multi-agent reading of predictability.}
 
@@ -444,3 +686,590 @@ We do not prove their equivalence and they have no criterion, so the claim is th
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Additional environments and ablations}
 \todo{Extra seeds, sensitivity, remaining environments.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Draft section, remove before submission (2026-11-29).
+\section[Draft of Definition~\ref{def:affordances} for review (remove before submission)]{\add{Draft of Definition~\ref{def:affordances} for review (remove before submission)}}
+\label{sup:draft-affordance}
+\begingroup\color{red}
+This section holds a proposed replacement for Definition~\ref{def:affordances}, consolidated on 2026-11-30 from the chats of 2026-11-29 and 2026-11-30.
+Nothing in the running text of \S\ref{sec:objective} has changed.
+The symbol $\alpha$ is a placeholder, since $\Acal$ is the action set.
+
+\paragraph{Reading of Gibson, to revisit the definitions.}
+\intent{\add{Stub, 2026-12-02, reading notes, nothing here is checked against the page yet.
+Gibson defines an affordance as ``a specific combination of the properties of its substance and its surfaces taken with reference to an animal'', and suggests that a niche is a set of affordances.
+Quote and page are to be verified, and the wording may be that of the 1977 essay and not of the book \citep{Gibson-ecological79}.
+An animal can use its affordances in many ways and restricts itself to a particular set, which is the point to hold against our definitions of affordance and niche below, where the affordance is one map with a reachable set and the niche is an occupancy in which the agent rests.
+He treats the natural and the artificial environment as one and the same, which agrees with our general world $w$.
+He traces the concept to Koffka (1935), Lewin, Brown and Adams, as valence, invitation character and \emph{Aufforderungscharakter}; we do not follow this history further.
+Gibson keeps proprioception, perception, learning and misperception of affordances as separate topics, whereas we frame learning as a regulator, a further game with affordances of its own.
+We read this as complementary and not as a gap.}}
+
+\paragraph{Positioning against \citet{Khetarpal-what20}, conclusions of the reading.}
+\intent{\add{Stub, 2026-12-02, after a full read of the arXiv version; the proof of their Theorem 2 was followed only up to its reduction to Jiang et al.\ (2015).
+\textbf{Our position.}
+Affordances and niches are mathematical tools to state properties of the model that the agent learns, and they are never a learning target.
+What the agent learns is its internal model.
+The chain to hold is that the method arrives at a dark room, which we frame as a niche, that a higher empowerment enlarges the reachable set and lets the agent walk from niche to niche, and that the agent stays in a niche once the empowerment drops again.
+Both links, that the criterion makes the agent settle and that empowerment enlarges the reachable set, are a reading and are not checked against a result of the paper yet.
+\textbf{Their definitions.}
+An intent is a desired next-state law per action, specified by a designer, and the affordance is the set of state--action pairs where the transition meets the intent within $\epsilon$ in total variation.
+An intent looks like a niche, since both match a law up to a tolerance, but it is an outside target for one step, whereas our niche is the agent's own outcome law staying the same over a window.
+Their affordance is where the intents hold and not a union of them, a narrow but fair reading of Gibson's action possibilities, closer to preconditions in planning by their own account.
+They build bottom-up from one-step targets, whereas we start from the occupancy map and let the criterion select the niches.
+\textbf{Learning affordances explicitly.}
+(i) As a theory there is little point, since their classifier needs an intent-completion function from outside and so learns where a designer's label holds, and nothing is discovered about what the world offers the agent.
+(ii) As engineering it has a point, as action masking with a model that is trained only where it is queried, which is a different contribution.
+(iii) On our side something is still learned, the internal model, so the claim is that the affordance is never a learning target, not that nothing about it is learned.
+\textbf{Their bounds.}
+Their Theorem 1 is the generic bound for planning with a wrong model, and the affordance set plays no role in it.
+Their Theorem 2 bounds the planning loss by the size of the policy class that the affordance leaves, so that with finite data a smaller class can plan better.
+This complements requisite variety, which asks for enough variety, whereas their bound says that more than enough costs estimation error; one sentence in related work at most.
+\textbf{The gap in a union of niches.}
+The reachable set is strictly larger than the union of niches, since the occupancy of a run is a time-weighted mixture of the niches the agent passes through and the stretches between them, as the agent is disrupted over time and moves from one niche to another.
+They drop the same part, since pairs outside the affordance are declared impossible.
+\textbf{Open.}
+The niche definition below is a resting condition and does not mention the entropy criterion, so the homeostasis reading needs a statement that the criterion drives the agent to settle.
+Their link from intent to empowerment (Salge et al., 2014) is loose and unused; we keep \citet{Klyubin-all05}.}}
+
+\paragraph{First numerical validation of the chain, 2026-12-02.}
+\intent{\add{Stub of results, not reviewed; code, report and an interactive demo are under code/good-regulator/experiments/mosaic, and \S\ref{sec:experiments} is unchanged.
+Setup: a $9 \times 9$ grid with slip $0.25$, three colours, $Z$ the colour of the arrival cell, $\nu$ counting, a finite set of candidate colour maps with an exact filter, known dynamics, plans scored on a geometric window of mean $100$ from the current cell, all in nats.
+The hand-built world has a home blob that is the same in every map and one larger blob per map.
+\textbf{Holds.}
+(i) The bare criterion stays home in $98\%$ of $96$ lives and sees $0.02$ of $1.10$ nats, with outcome entropy $0.397$ against $0.080$ when the map is known.
+(ii) A learner weight frees it with a threshold just below one, $72\%$ dark rooms at weight $0.8$ and none at $0.9$, where the bonus cancels the criterion's own penalty on learning.
+(iii) The bound of Theorem~\ref{cor:residual} holds at all $256$ points of error against information seen, for $3$ and $5$ maps, and is met with equality at zero error.
+(iv) With copies of each map that differ in a cell no policy needs, $H(W) = 2.20$ and $R(0) = 1.10$; a weight on all information sees $2.20$ and always visits that cell, a weight or floor on the information about the class of the world sees $1.10$ and never does.
+When that cell also changes over time, an always-on weight on all information keeps re-reading it, outcome entropy $0.916$ against $0.064$.
+(v) In a changing world the information gathered per step equals the entropy injected per step to within $5 \times 10^{-5}$, Proposition~\ref{prop:budget} in steady state.
+(vi) With a memory of one or two observations the learner sees $1.10$ and holds about $0.5$, and over half the lives end in a dark room.
+\textbf{Does not hold, or weaker.}
+(a) There is no walk from niche to niche in a static world, the agent goes from home to the right blob in about $7$ steps; a walk appears only when the world changes.
+(b) A strict floor at the necessary rate is a poor controller, since the bound fixes how many bits and not when; the floor is run as a weight that is on while the dark-room error exceeds $\delta$.
+(c) A temperature does not merge the fixed points of the plain iteration, $4$ or $5$ become $3$ and cooling does not help.
+(d) Random mosaics mostly have no lasting dark room, since the agent cannot avoid informative cells; a dark room needs a refuge that leaks no information.
+(e) The draft niche holds on $63$ to $65$ of $81$ cells for the home plan with leaving probability $0$, so it describes resting of the plan and not of the place.
+Limits: known dynamics, the truth is in the candidate set, the belief is frozen while planning, and the best value is the best over a library of policies.}}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{mosaic_validation.pdf}
+\caption{\add{Draft figure for the stub above. (a) One life with the gated weight. (b) Share of lives ending in a dark room and outcome entropy against the learner weight, dashed the value when the map is known. (c) Information seen against dark-room error for eight arms over time, with the bound $R(\delta)$. (d) Outcome entropy when a cell that no policy needs changes over time.}}
+\label{fig:mosaic-validation}
+\end{figure}
+
+\paragraph{Proposed definition.}
+\begin{quote}
+\textbf{Definition 1 (Affordance, after \citet{Gibson-ecological79}).}
+An agent is a set $\mathcal C$ of configurations.
+A configuration is everything inside the agent, its policy, its learner and the way these produce actions, and it realises a policy $\pi_c \in \Pi$ on observation histories.
+In some general world as a POMDP $w = (P, p_{\mathcal O}, \rho_0)$, its affordance is the map $
+  \alpha_w \colon \mathcal C \to \Occ,$ where $ \alpha_w(c) = d^{\pi_c}_w,$
+and the image of this map is its reachable set.
+\end{quote}
+The outcome law of a configuration is $\psi_\# \alpha_w(c)$, the occupancy seen through the outcome map.
+
+\paragraph{Sentences that would follow the definition.}
+The agent reaches the world only through the policy $\pi_c$, and what a configuration is made of, such as a memory, a belief, a prior or a bound on its reasoning, is left open.
+Since the learner is part of the configuration, $\pi_c$ is a history policy that already contains learning.
+What the policy can reach and what the learner can come to know are therefore both properties of $\mathcal C$.
+Who supplies $\mathcal C$ is not stated, and it is taken as given in the way a body is given to the animal of \citet{Gibson-ecological79}.
+A regulator inside the agent is one part of the configuration, and with the other parts fixed its affordance is the map $\alpha_w$ restricted to the configurations that remain.
+
+\paragraph{Time.}
+The world is dynamic, so within a run the same map can be read from a history $x_t$, as the occupancy $\alpha_w(c \mid x_t)$ of the remainder of the run.
+The occupancy already sums over the run, so $\alpha_w(c)$ is this reading from the empty history, and all statements are made on $\alpha_w(c)$.
+
+\paragraph{The two bounds.}
+The best value an agent can achieve in $w$ is $\inf_{c \in \mathcal C} H_\nu\big(\psi_\# \alpha_w(c)\big)$, which cannot improve when the reachable set shrinks, so the reachable set is the upper bound on what the agent achieves.
+The variety of the agent is $\ln \big|\{\pi_c : c \in \mathcal C\}\big|$, the number of behaviours it can realise, counted on policies and not on the reachable set of one world, since two configurations can share an occupancy in $w$ and differ in another world.
+For a random world $W$ the variety bounds the information that the realised policy carries, $I(W; \pi_c) \le \ln \big|\{\pi_c : c \in \mathcal C\}\big|$, which is the lower bound that requisite variety places on the agent.
+
+\paragraph{Niche, where the agent rests.}
+\begin{quote}
+\textbf{Definition (Niche).}
+Let a window $\sigma$ be a time of finite mean and $\alpha^\sigma_w(c \mid x_t)$ the occupancy of the next $\sigma$ steps from a history $x_t$.
+This occupancy is a niche of $c$ when
+\begin{equation*}
+  \Pr\Big( \KL\big(\psi_\# \alpha^\sigma_w(c \mid X_{t+s}) \,\big\|\, \psi_\# \alpha^\sigma_w(c \mid x_t)\big) \le \varepsilon_q \ \text{ for all } s < \sigma \;\Big|\; x_t \Big) \ge 1 - \delta_\sigma.
+\end{equation*}
+\end{quote}
+The outcome law over the window then stays the same, up to $\varepsilon_q$, from the histories that follow $x_t$, which is what resting means.
+The full run is the special case $\sigma = \tau$ from the empty history.
+The new symbols are the window $\sigma$ and the probability $\delta_\sigma$ of leaving within it.
+The probability is over everything that is random after $x_t$ in the world $w$, the transitions, the observations and the agent's own actions, so $1 - \delta_\sigma$ is the probability that the agent stays in the niche for the whole window.
+At $\delta_\sigma = 0$ the niche is absorbing, and a larger $\delta_\sigma$ means that the world or the agent's own exploration is likely to move it out.
+It differs from the $\delta$ of Theorem~\ref{cor:residual}, since $\delta_\sigma$ says how firmly the agent rests and $\delta$ says how likely the resting place is a poor one.
+By linearity the occupancy $\alpha_w(c)$ of the run is a mixture, weighted by time, of the niches the agent passes through and the stretches between them.
+
+\paragraph{The internal model.}
+Revised on 2026-11-30 so that what the agent holds is a kernel for one step, and the map on policies is derived from it.
+The niche above does not use the model, so the model can be defined after it, where \S\ref{sec:pomdp} needs it.
+\begin{quote}
+\textbf{Internal model.}
+The internal model of a configuration $c$ is a variable $W_t$ with
+\begin{equation*}
+  p(W_0), \qquad p(W_{t+1} \mid W_t, a_t), \qquad p(Z \mid x_t, a_t, W_t), \qquad p_c(W_t \mid x_t),
+\end{equation*}
+an initial law, a transition, an outcome kernel and the belief that the configuration holds.
+\end{quote}
+A value of the model then gives an outcome law to a policy, $q_W(\pi) = \E_{(X,A) \sim \pi}\big[p(Z \mid X, A, W)\big]$, by averaging the kernel over the histories and actions of $\pi$.
+For the agent's own policy these are the histories of the real run, so the agent only ever evaluates $q_W(\pi_c)$, and the forecast is $\hat q_c = \E_{p_c(W_t \mid x_t)}[q_W(\pi_c)]$.
+For another policy $q_W(\pi)$ needs a forecast of its histories, which a planner would compute, and otherwise it is an object of the theory that only $\Pi^\circ(W)$ uses.
+The world is the value with $q_w(\pi_c) = \psi_\# \alpha^\sigma_w(c \mid x_t)$.
+
+The model fixes a level of coarse-graining, since values with the same kernel are one value, in the sense of bisimulation \citep{Givan-equivalence03}.
+At this level there is an exact belief, fixed by the first three items through $p(W_0 \mid x_0) = p(W_0)$ and
+\begin{equation*}
+  p(W_{t+1} \mid x_{t+1}) \;\propto\; \sum\nolimits_{W_t} p(W_{t+1} \mid W_t, a_t)\, p(z_t \mid x_t, a_t, W_t)\, p(W_t \mid x_t), \qquad x_{t+1} = (x_t, a_t, z_t),
+\end{equation*}
+and $p_c$ may differ from it.
+A constant $W_t$ has the identity as its transition.
+The parameter and the latent state are special cases, $W_t = f(\hat\theta_t, \hat S_t)$ as in Proposition~\ref{prop:budget}.
+
+\paragraph{How the belief sits in the criterion.}
+The learner empowerment of Proposition~\ref{prop:split-pomdp} on a general model is $I(W; Z \mid X, A)$, taken under the model's own joint law of $W$ and $Z$.
+With the belief $p_c$ as its head it reads
+\begin{equation*}
+  \E\Big[\KL\big(p(W \mid X, A, Z) \,\big\|\, p_c(W \mid X)\big)\Big] = I(W; Z \mid X, A) + \E\Big[\KL\big(p(W \mid X) \,\big\|\, p_c(W \mid X)\big)\Big],
+\end{equation*}
+which is the expected movement of the belief once the outcome is seen, split into the empowerment and the gap between the exact belief and the one the configuration holds.
+The belief does not depend on the action, $p(W \mid X, A) = p(W \mid X)$, since the policy picks the action from the history and from noise that is independent of $W$.
+The gap is zero when $p_c$ is the exact belief, so the exact belief is the Gibbs minimiser of this term, and a positive gap is the cost of bounded reasoning or amortisation.
+The identity was checked numerically on a random finite example.
+It is the model's own account, and the real outcome enters through the grounding of the forecast $\hat q_c$ and through the consistent set below.
+
+\paragraph{How Definition~\ref{def:confusing} would then read.}
+\begin{quote}
+\textbf{Definition 2 (Consistent and confusing set).}
+For a niche of $c$ with outcome law $q^\star$ and $\Pi^\circ(W) = \{\pi : H_\nu(q_W(\pi)) \le \inf_{\pi'} H_\nu(q_W(\pi')) + \varepsilon_\pi\}$,
+\begin{equation*}
+  \mathcal W = \big\{ W : \KL\big(q_W(\pi_c) \,\big\|\, q^\star\big) \le \varepsilon_q \big\}, \qquad
+  \mathcal W_c = \big\{ W \in \mathcal W : \pi_c \notin \Pi^\circ(W) \big\}.
+\end{equation*}
+\end{quote}
+This would remove from \S\ref{sec:pomdp} the assumption that the iteration has converged, the fixed point $(\pi^\star, q^\star)$ as a separate notion, and $\theta$ from the definition, while $\Pi^\circ(W)$ keeps the form that Theorem~\ref{cor:residual} uses.
+A dark room is a niche with a non-empty $\mathcal W_c$, and the error $\delta$ of Theorem~\ref{cor:residual} is the probability that the world lies in $\mathcal W_c$ of the niche held at time $\tau$.
+
+Cautions, none checked beyond the definitions.
+Proposition~\ref{prop:split-pomdp}, Proposition~\ref{prop:budget} and Theorem~\ref{cor:residual} are written on $(\hat\theta, \hat S)$ and $\Pi^\circ(W_\tau)$.
+Checked on 2026-11-30, they carry over to a general $W$ and to the window with three changes.
+First, the residual line of Eq.~\eqref{eq:split-pomdp} becomes $H_\lambda(Z \mid Y) = I_Y + I(W; Z \mid X, A) + H_\lambda(Z \mid X, A, W)$, where the last term keeps the history because the kernel $p(Z \mid x, a, W)$ reads it, and it is $H_\lambda(Z \mid W, A)$ only when the kernel does not.
+Assumption~\ref{ass:kernel} then asks for a density of $Z$ given $(X, A, W)$.
+Second, Eq.~\eqref{eq:budget} is an equality on $W$ itself and needs only that $W_t$ is finite-valued and has a joint law with the outcomes, and $I_{\hat\theta} + I_{\hat S}$ is the chain rule for one factorisation of $W$.
+Third, the exact belief and the drift $\bar\Delta$ need a law for how $W_t$ starts and moves, which the definition above does not yet list, and $\Pi^\circ(W_{t+\sigma})$ needs this law to make $W_t$ a Markov state of the model, so that one value fixes the outcome law of a policy from there on.
+The infimum over policies in $\Pi^\circ(W)$ is a counterfactual from the same history, so $q_W$ must be defined off the path the agent took.
+The same $\varepsilon_q$ is used for the niche and for the consistent set, which is a choice.
+The lower case $w$ is the world of the affordance $\alpha_w$ and the upper case $W$ is the agent's model of it.
+Representations that merge histories by their future outcome laws exist in the literature on predictive state representations and causal states, which is not yet read for this paper and not cited.
+
+\paragraph{Sketch, Theorem~\ref{cor:residual} on a window for a world that moves.}
+Added on 2026-11-30 as a sketch and not as a proof.
+Theorem~\ref{cor:residual} asks for $R(\delta)$ once, by the end of the run, which reads as identification of a fixed $\theta$.
+When the world moves, the model value $W_t$ moves with it, and the agent has to keep up for as long as it holds a niche.
+The proofs in Supp.~\ref{sup:proof-budget} and Supp.~\ref{sup:proof-residual} already allow a moving $W_t$, and they use $(\hat\theta, \hat S)$ only in the last line of the first, a data processing step that is an equality when the empowerment is taken on $W$ itself.
+The rework is therefore to start the same argument at a history $x_t$ and stop it at the end of a window $\sigma$.
+Write $h_t = H(W_t \mid x_t)$, $D_{t+\sigma} = \E[H(W_{t+\sigma} \mid X_{t+\sigma}) \mid x_t]$ and $\bar\Delta_\sigma$ for the drift of Proposition~\ref{prop:budget} averaged over the window.
+\begin{align*}
+  \E[\sigma]\, I(W; Z \mid X, A) &= h_t - D_{t+\sigma} + \E[\sigma]\, \bar\Delta_\sigma && \text{conservation from $x_t$ over the window,} \\
+  I(W_{t+\sigma}; X_{t+\sigma} \mid x_t) &= H(W_{t+\sigma} \mid x_t) - D_{t+\sigma} && \text{definition,} \\
+  I(W_{t+\sigma}; X_{t+\sigma} \mid x_t) &\ge I(W_{t+\sigma}; \pi_c \mid x_t) \ge R_t(\delta) && \text{data processing and feasibility,}
+\end{align*}
+with $R_t(\delta) = \inf_{p(\pi \mid W_{t+\sigma})} \{ I(W_{t+\sigma}; \pi \mid x_t) : \Pr(\pi \notin \Pi^\circ(W_{t+\sigma}) \mid x_t) \le \delta \}$, the requisite variety as seen from $x_t$.
+Chaining the three lines gives the windowed form of Eq.~\eqref{eq:requisite},
+\begin{equation*}
+  I(W; Z \mid X, A) \;\ge\; \tfrac{1}{\E[\sigma]} \Big( R_t(\delta) - H(W_{t+\sigma} \mid x_t) + H(W_t \mid x_t) \Big) + \bar\Delta_\sigma,
+\end{equation*}
+which is Eq.~\eqref{eq:requisite} when the window is the run from the empty history.
+
+In a niche that the agent holds, suppose the entropy of the belief has stopped changing on average, $D_{t+\sigma} = h_t$.
+The first two lines then split requisite variety into a flow and a stock,
+\begin{equation*}
+  I(W; Z \mid X, A) = \bar\Delta_\sigma, \qquad H(W_t \mid x_t) \le H(W_{t+\sigma} \mid x_t) - R_t(\delta).
+\end{equation*}
+The flow says that the information gathered per step equals the entropy that the moving world puts back into the belief, so a world that moves demands information for as long as the niche is held.
+The stock says how sharp the belief must stay for the policy to be within tolerance with error at most $\delta$.
+A fixed world has $\bar\Delta_\sigma = 0$, so the flow vanishes and only the stock remains, which is the identification that Theorem~\ref{cor:residual} now describes.
+
+Checked and not checked.
+All three lines and the residual line on a general $W$ were checked by exact enumeration on 300 random models, a hidden chain with three states whose transitions depend on the action, a kernel that reads the last outcome, and a window that stops at a random time of at most four steps.
+In the third line $\pi_c$ stands for its continuation from $X_{t+\sigma}$, a function of that history and independent randomness, since the policy as a whole is one fixed object and carries no information about $W$.
+The set $\Pi^\circ(W_{t+\sigma})$ is then a set of continuations, judged from the value $W_{t+\sigma}$ onward.
+The left side $I(W; Z \mid X, A)$ is under the occupancy of the window from $x_t$ and not of the run.
+The entropies are those of the exact belief, and with the belief $p_c$ in its place the gap of the paragraph on the criterion adds to them.
+A stationary belief entropy is an assumption on top of the niche, since the niche is defined on the outcome law.
+The window must be a stopping time of finite mean, a function of the history and independent randomness, as the run is.
+Expectations are under the learner's own model, as in Proposition~\ref{prop:budget}.
+This is the maintenance floor listed under F2 in Supp.~\ref{sup:todo}.
+
+\paragraph{Sentence that would follow Theorem~\ref{thm:criterion}.}
+A configuration also carries a forecast $\hat q_c$ of its own outcome law on $\Zcal$, and it is grounded when $\hat q_c$ matches the outcome law $\psi_\# \alpha_w(c)$ up to $\varepsilon_q$.
+
+\paragraph{What then follows without a new definition.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item Theorem~\ref{thm:criterion}. The forecast is the law of $Z$ obtained by pushing the prediction $Y$ through $\iota$, and the consistency assumption says that the configuration is grounded.
+  \item Definition~\ref{def:confusing}. A hypothesis is a value of the internal model $W$, and the definition is restated on the niche above.
+  \item Cause and error control. The policy regulates on the forecast and the world answers with $\alpha_w$, as in the example of the robot on ice.
+  \item Requisite variety. The structural part asks whether the reachable set contains an occupancy near the optimum. The epistemic part asks whether the data can ground the forecast there. Both are properties of $\mathcal C$.
+  \item The good regulator. The forecast must match the affordance wherever the criterion can tell the difference.
+\end{itemize}
+
+\paragraph{Sources, read in primary on 2026-11-29.}
+\citet{Gibson-ecological79}, chapter 8, defines the affordances of the environment as ``what it offers the animal, what it provides or furnishes, either for good or ill'', a term that ``refers to both the environment and the animal''.
+The affordance ``does not change as the need of the observer changes'' and is ``always there to be perceived''.
+It does change with the layout, since ``within limits, the human animal can alter the affordances of the environment'', and a cliff covered with plate glass ``no longer affords falling''.
+He suggests that ``a niche is a set of affordances'', and has a section on misinformation for affordances, with the glass door and the visual cliff.
+Gaver (1991), ``Technology affordances'', Proceedings of CHI~'91, pages 79--84, not yet in the bibliography, states that ``affordances per se are independent of perception'' and crosses whether the affordance exists with whether there is information for it, which gives perceptible, hidden and false affordances and correct rejections.
+A hidden affordance ``must be inferred from other evidence'', and sequential affordances are those where acting on one ``leads to information indicating new affordances''.
+In our reading, hidden and false describe the forecast measured against the affordance and are not kinds of affordance.
+\citet{Khetarpal-what20} define an intent as a desired next-state law per action and the affordance as the state--action pairs where the transition meets it within a tolerance in total variation, which is a tolerance on the success of one action and does not follow Gibson's reading, so it stays in the related work only.
+
+\paragraph{Open points.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item The symbol for the map.
+  \item Whether the last clause of the definition says ``reachable set'' or ``the set of its affordances''.
+  \item The variety is a count for a finite $\mathcal C$, and a continuous one needs a covering number at a tolerance, which would be a new symbol.
+  \item The codomain is the occupancy polytope $\Occ$ and not the fine space $(\Omega, \mu)$ of Proposition~\ref{prop:hidden-volume}, which is introduced after the definition.
+  \item Grounding is stated after Theorem~\ref{thm:criterion}, a page after the affordance, and Definition~\ref{def:confusing} refers to it there. The niche uses the tolerance $\varepsilon_q$, which the running text introduces only in \S\ref{sec:pomdp}.
+  \item The direction of the divergence in grounding against the grounding term $I_Y$, not yet checked term by term.
+  \item Four sentences call a component an affordance and need rewording, the representation after Theorem~\ref{thm:criterion}, the amortised $\hat q$ at the start of \S\ref{sec:pomdp}, the variables that generate an outcome before Proposition~\ref{prop:split-pomdp}, and the belief that summarises the affordances.
+  \item Continual learning and infinite horizons are an open item and outside the scope of this paper. A world that slowly changes acts like termination with an expected time.
+\end{itemize}
+\endgroup
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Planning section, remove before submission (2026-11-27).
+\section[Open items and handoff (remove before submission)]{\add{Open items and handoff (remove before submission)}}
+\label{sup:todo}
+\begingroup\color{red}\small
+\paragraph{Handoff, state on 2026-11-27.}
+Section~\ref{sec:pomdp} is complete up to Theorem~\ref{cor:residual} and no statement or proof is known to be wrong.
+The consolidation chat of this date found that the mathematics holds for a general internal model and that what remains is coherence, in wording, notation and positioning.
+Nothing of it is in the running text yet.
+The material sits in four places, the stub after the proof of Proposition~\ref{prop:split-pomdp} (general latent, heads, ladders, normalisation), the paragraph on the ambiguity (Supp.~\ref{sup:ambiguity}), the stub in the extended related work (Supp.~\ref{sup:related}), and the stubs in the related work and conclusion of the main text.
+Identities marked as checked were run by enumeration on random finite models, and literature marked as read was read in primary unless noted.
+The order of work is A to F below, and A is done in one pass so that the sections stay coherent.
+Every edit is tracked, with additions in red and removals struck through, and cuts for space are proposed per sentence before they are made.
+
+\paragraph{Skeleton of 2026-11-30, restructure of \S\ref{sec:objective} and \S\ref{sec:pomdp} on affordances and niches.}
+Not started, and it comes before A, since it replaces A1 and A2 and changes where A3 to A7 land.
+The drafts it draws on are in Supp.~\ref{sup:draft-affordance}.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{S1 recipe on affordances} \S\ref{sec:objective} from ``A Good Regulator Recipe for RL'' onwards is rewritten around the new Definition~\ref{def:affordances}.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item The new definition, with the configuration as everything inside the agent, tied to the reading of error control as cause control on a model.
+    \item The two bounds, the reachable set as the upper bound on what the agent achieves and the variety as the lower bound that requisite variety places on it.
+    \item The passage into Theorem~\ref{thm:criterion} names the structural and the epistemic requisite and hands over to the coarse-graining.
+    \item What the reader can expect of the agent then follows from the affordances, and the Takeaway on the Recipe is reworded to match.
+    \item The sentence after Theorem~\ref{thm:criterion} that calls the representation an affordance is reworded, the representation is part of the configuration.
+  \end{itemize}
+  \item \todo{S2 opening of the learner section} \S\ref{sec:pomdp} no longer opens with Eq.~\eqref{eq:gibbs_criterion}, since Eq.~\eqref{eq:lagrangian} states the same form later, and the references to Eq.~\eqref{eq:gibbs_criterion} move to Eq.~\eqref{eq:lagrangian}.
+  \item \todo{S3 niche first} \S\ref{sec:pomdp} opens with the definition of a niche, the window $\sigma$ and the probability $\delta_\sigma$ of leaving within it.
+  \item \todo{S4 dark room as a niche} The dark room is introduced as a niche and no longer as a fixed point of an iteration assumed to have converged.
+  \item \todo{S5 internal model} The internal model $W_t$, a belief $p_c(W_t \mid x_t)$ and an outcome kernel for each value, with $(\hat\theta, \hat S)$ as the special case.
+  \item \todo{S6 Definition 2} Definition~\ref{def:confusing} is restated on the niche and on $W$, as the two sets $\mathcal W$ and $\mathcal W_c$.
+  \item \todo{S7 split and belief head} Proposition~\ref{prop:split-pomdp} on $W$, with the belief $p_c$ as the head of the learner empowerment and the gap to the exact belief as the cost of bounded reasoning.
+  Prose connection for Proposition~\ref{prop:budget}, liked on 2026-11-30. On $W$ itself the conservation law is an equality, so every bit of learner empowerment is a bit by which the belief sharpens or a bit that replaces what the moving world took away, and $I_{\hat\theta} + I_{\hat S}$ is the same account split over one factorisation of $W$, the chain rule.
+  \item \todo{S8 moving world} Theorem~\ref{cor:residual} on a window, with the flow and the stock of requisite variety. Its last step was checked on 2026-11-30, see Supp.~\ref{sup:draft-affordance}.
+  \item \todo{S9 knock-on} The four sentences that call a component an affordance, the glossary, and the tolerance $\varepsilon_q$, which the niche needs before its current introduction.
+  \item \add{\todo{S10 placement, note of 2026-12-02} For later, not started.
+  The measure-theory paragraph of \S\ref{sec:prelim} shrinks to about five sentences, entropy against a base, change of base, pushforward, and that conditional entropy and mutual information carry over, with the rest moved to Supp.~\ref{sup:primer}; it cannot go completely, since Theorem~\ref{thm:criterion} and Eq.~\eqref{eq:lagrangian} are stated in it.
+  The definitions of affordance and niche go to the opening of \S\ref{sec:pomdp} and not to \S\ref{sec:prelim}, after the problem of minimising entropy and the iteration are stated, as the vocabulary for what the iteration does, the dark room as a niche and the walk from niche to niche.
+  This differs from S1, S2 and S3 on where the affordance definition lands and on what opens \S\ref{sec:pomdp}, to be settled before the restructure.
+  Not checked, whether the primer already holds what would move, and the page count.}
+  \item \add{\todo{S11 section split, note of 2026-12-03} Not started. \S\ref{sec:objective} is split in two, ``The good regulator expressed through reinforcement learning'' and a new section ``Alignment through coarse-graining'' that holds Theorem~\ref{thm:criterion} and the two propositions on the goal, and the section on identifiability through empowerment follows as the fifth. Theorem~\ref{thm:criterion} still writes the prediction as $\hat\psi(\hat b, A)$ with an approximate belief and is to be restated on the memory and the internal model $M$.}
+\end{enumerate}
+
+\paragraph{A. Coherence pass on \S\ref{sec:objective} and \S\ref{sec:pomdp}, first and in this order.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{A1 affordance map} Definition~\ref{def:affordances}, the affordance is the map from policies to outcome laws on $\Zcal$, after Gibson. The sentence on admissible occupancies after it becomes literal.
+  \item \todo{A2 hypothesis} Definition~\ref{def:confusing}, a hypothesis is one such map and the POMDP is the example. Our equivalence is coarser than bisimulation, with the proof in the supplement (C2). Realign the paragraph on affordances before Assumption~\ref{ass:kernel}.
+  \item \todo{A3 $\hat q$ and $\iota$} \textbf{Open, a first sentence on normalisation was removed on 2026-11-27.} Opening of \S\ref{sec:pomdp}, $\hat q$ lives on $\Ycal$ and is pushed through $\iota$ to $\Zcal$, and both must be normalised.
+  \item \todo{A4 general latent} \textbf{Open, first version in the text 2026-11-27, to be revisited.} After Proposition~\ref{prop:split-pomdp}, one sentence that it holds for any latent $M$ of the learner's model with $(\hat\theta, \hat S)$ as one factorisation, and that the residual line is under the learner's forecast. The display stays as it is. Name $I_Y$ the grounding term with its KL form.
+  \item \todo{A5 ambiguity} \textbf{Open, first version in the text 2026-11-27, to be revisited.} One sentence after Proposition~\ref{prop:split-pomdp}, the two lines overcount the criterion by the ambiguity, the criterion charges $I(A;Z \mid X)$ and $I_A$ is the internal account of it. No result or floor changes.
+  \item \todo{A6 history} \textbf{Open, first version in the text 2026-11-27, to be revisited.} Before Proposition~\ref{prop:budget}, every estimate is a function of the history, in place of ``passes through the belief''. After it, ``an approximate learner increases drift'' becomes a learner that forgets.
+  \item \todo{A7 requisite variety} \textbf{Open, first version in the text 2026-11-27, to be revisited.} Theorem~\ref{cor:residual}, $R(\delta)$ is the requisite variety of identification. Add the chain $R(\delta) \le I(W;\pi^\star) \le I(W;\text{memory}_\tau) \le I(W;X_\tau)$ with its structural and epistemic links.
+  \item \todo{A8 space} Propose cuts per sentence for A1 to A7, about six to eight lines, with \S\ref{sec:pomdp} ending without a stub line.
+\end{enumerate}
+
+\paragraph{B. Terminology and notation, from the meeting.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{B1 measure of success} Rename the goal measure $\nu$. Cascades to the goal term of Eq.~\eqref{eq:classes}, Proposition~\ref{prop:alignment}, Figure~\ref{fig:lamps}, the cover page and the glossary.
+  \item \todo{B2 name the measures} At their introduction, $\lambda$ the base measure, $\nu$ the measure of success, $\rho$ the reference of the agent's own space, $\mu$ the measure of the fine space, which was found poorly introduced.
+  \item \todo{B3 clashes} $\mu$ is the fine-space measure and the multipliers $\mu_i$. $\Omega$ is the observation set and the fine space, also in Figure~\ref{fig:lamps}. $\hat b$ is the approximate belief in Theorem~\ref{thm:criterion} and the exact posterior after Theorem~\ref{cor:residual}. Consistency is used for a fixed $\iota$ and for agreement with the best fit.
+  \add{On 2026-11-30 the observation set became $\mathcal O$ and the multipliers of Eq.~\eqref{eq:lagrangian} became $\xi_i$, also in Section~\ref{sec:experiments}, and the observation kernel became $p_{\mathcal O}$.}
+  \item \todo{B4 $\beta$} Name it, coldness or temperature, and state the phase change from the dark room to reward-seeking as a statement about the fixed point.
+  \item \todo{B5 glossary} Update Supp.~\ref{sup:glossary} after A and B.
+\end{enumerate}
+
+\paragraph{C. Supplement text from the stubs.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{C1 heads and ladders} Paragraph and table after the proof of Proposition~\ref{prop:split-pomdp}, each model component with its information term, its head, and its loss per step of a run.
+  \item \todo{C2 bisimulation} Short proof that our equivalence is coarser.
+  \item \todo{C3 requisite variety} Ashby's $H(Z) \ge H(D) - I(D;A)$ against Theorem~\ref{cor:residual}, and the chain with the forgetting term as the gap between its links.
+  \item \todo{C4 proof wording} \textbf{Open, first version in the text 2026-11-27, to be revisited.} Proof of Proposition~\ref{prop:budget}, the forecast law in place of ``each outcome follows the model's prediction'' and the posterior of the learner's class in place of ``approximated belief''.
+\end{enumerate}
+
+\paragraph{D. Related work and conclusion from the stubs.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{D1 fixed points} The fixed point is a self-confirming equilibrium of one agent against nature, merging explains why the learner cannot see the dark room, and Theorem~\ref{cor:residual} prices the way out. Esponda and Pouzo's floor on action probabilities as a related precursor of the floors.
+  \item \todo{D2 affordances} Gibson is our source, Khetarpal et al.\ are discussed and not equated with our sets.
+  \item \todo{D3 conclusion} The self-confirming sentence, the ambiguity as a limitation, the internal model left abstract, one sentence on the prior and a curriculum, and the two chicken-and-egg problems as future work, how the measure of success is specified and the learner's requisite variety for it. No third regulator level.
+  \item \todo{D4 convex RL} The good regulator is not a special case of convex RL, convex RL is the tool that maps RL losses into it.
+  \item \todo{D5 Query by Committee} Related work on Bayesian exploration, citation to be verified.
+\end{enumerate}
+
+\paragraph{E. After the experiments.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{E1 experiments} Write \S\ref{sec:experiments}. Candidates from the chat, the six log-losses per step as estimators of the four information terms, an ensemble or particle filter for $I_{\hat\theta} + I_{\hat S}$, and the gap $I_A - I(A;Z \mid X) = I(A;Y \mid X,Z) - I(A;Z \mid X,Y)$ as a grounding diagnostic. \textbf{Identity checked 2026-11-27} by enumeration on 400 random finite models, the gap takes both signs.
+  \item \todo{E2 assertive positioning} For example that the criterion subsumes the expected free energy.
+  \item \todo{E3 time} The time frame of actions, check where $\tau$ and the occupancy fix it.
+  \item \todo{E4 cover and intro} Wording of the third contribution. \textbf{Open, first version in the text 2026-11-27, to be revisited}, the repeated ``necessary'' in the introduction, with the structural and epistemic parts of the requisite variety named there.
+\end{enumerate}
+
+\paragraph{F. Checks and reading owed, low priority.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{F1 reading} Esponda and Pouzo on Berk--Nash rationalisability and the published text of their 2021 paper, Blackwell and Dubins and Berk in primary, Leike's thesis, and Gibson 1977 or 1979 with a page.
+  \item \todo{F2 maintenance floor} Derived by hand only and not in Supp.~\ref{sup:proof-residual}.
+  \item \todo{F3 tolerances} \textbf{Open, first version in the text 2026-11-27, to be revisited.} Definition~\ref{def:confusing}, the lead-in now states $\varepsilon_q \ge 0$ only and the definition states $\varepsilon_\pi \ge 0$.
+  \item \todo{F4 before submission} Page limit, and removal of all \texttt{todo}, \texttt{intent} and \texttt{budget} macros and of this section.
+\end{enumerate}
+
+\paragraph{G. Feedback on the PDF of 2026-11-26, annotated 2026-11-27.}
+Page numbers are those of that PDF, and the quoted wording may have changed since.
+None of it is resolved here.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item \todo{G1 requisite variety, p.~1} On ``This is a law of requisite'', the comment ``This is Ashby's law of requisite variety (cite)''.
+  \item \todo{G2 confidence, p.~2} On ``We develop a reinforcement learning (RL) recipe framed around the good regulator from cybernetics'', the comment ``I think we can be more confident about what we're doing.''
+  \item \todo{G3 convex RL, p.~2} On ``Convex RL \dots\ provides a unifying language'', the comment ``convex RL sounds way more restrictive than it is \dots\ and I think good regulator actually allows us to go beyond it anyway? That's just not what we do here.''
+  On ``We propose that the good regulator fits in this frame as the concave program'', the comment ``Should we be saying Our interpretation views the good regulator through this frame as a \dots\ (then clarify that it can go further).''
+  Relates to D4.
+  \item \todo{G4 measure of success, pp.~3 and 6} On ``a goal measure $\nu$'', the comment ``I'd like us to refer to this as `the measure of success'\,'', repeated on ``goal'' and on ``exact goal term'' on p.~6.
+  This is B1.
+  On 2026-12-03 the glossary keeps ``goal measure'', since $\nu$ gives desired outcomes less volume, and the name is to be discussed.
+  \item \todo{G5 $\mu$, p.~7} On ``$\mu$ and'', the comment ``Have we introduced this measure yet? How is it relating to lambda?''
+  This is B2.
+  \item \todo{G6 glossary table, p.~6} On ``A Good Regulator Recipe for RL'', the comment ``A table of measures, functions, variables would be useful in glossary.''
+  \item \todo{G7 first use of $q$, p.~8} On ``at $q$'', the comment ``is this first use of q?''
+  \item \todo{G8 Query by Committee, p.~9} On ``Bayesian exploration (MacKay, 1992)'', the comment ``also cite `query by committee' by Opper and Sompolinsky (also 1992 \dots\ same idea \dots\ same maths \dots\ different name).''
+  This is D5, and the reference is to be verified before it is added.
+  \item \todo{G9 free energy, p.~9} On ``They are also similar to the expected free energy'', the comment ``Can we be a little bit more aggressive here? Doesn't our approach subsume free energy?''
+  This is E2.
+  \item \todo{G10 wording, pp.~2 to 9} Suggested replacements, with the original first.
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item p.~2, on ``to robots and self-driving'', add ``also purchasing agents (I suspect this is biggest area of growth currently)''. Does this mean trading agents or shopping literally? ie on a webshop?
+  \end{itemize}
+  \item \todo{G11 highlights without comment} p.~1, ``We state Conant and Ashby's good regulator as a reinforcement-learning objective'', and p.~10, ``facts''.
+\end{enumerate}
+
+\paragraph{H. Link to keep, contrastive learning as the value of the criterion (chat of 2026-12-03).}
+\intent{Do not lose this link.
+\citet{Eysenbach-contrastive22} learn a contrastive critic between a state-action pair and a state drawn from the discounted future, and the critic then plays the role of a goal-conditioned value function, so contrastive learning finds values in the occupancy without a separate value head and without decoding.
+Our criterion is an entropy of the outcome law of the occupancy, and its information terms are estimated by critics of the same kind, for example the agreement of prediction and outcome given the history, $I(Y;Z \mid X) = I(A;Y \mid X) - I(A;Y \mid X,Z) \le I(A;Z \mid X)$, checked by enumeration.
+The link to establish is that the critics that measure the terms of the criterion also give the value that improves the policy, so that the model which evaluates the regulation is the one that controls.
+For a fixed outcome law $q$ the value of a history is $(1-\gamma)V(x) = -H_\nu(m_x) - \KL(m_x \,\|\, q)$ with $m_x$ the discounted law of the outcomes that follow $x$, and the second term is the expectation of such a critic.
+Status, a conjecture and not a result.
+Open points.
+(i) The discounted occupancy is the stationary law of the chain with termination and reset, checked numerically, but the discounted future within an episode has a different marginal than the occupancy, so pairing the action with a future outcome changes which law the criterion is on.
+(ii) The paper's construction pairs the action with the outcome of the same step, and the empowerment is a tempering of exploration while the learner does the learning, so a future pairing is a change of construction.
+(iii) The critic evaluates the current policy, and the improvement step and the round of the convex program are still to be matched.
+(iv) Whether it carries over to the prediction space $\Ycal$, with the residual as the only decoding.
+(v) The statement on the form of the optimal critic was confirmed from a later paper and search results only, the original is to be read in primary.}
+
+\paragraph{I. Link to keep, the misfit budget is the stock of requisite variety (chat of 2026-12-03).}
+\intent{Do not lose this link.
+On real outcomes the learner's term is the belief shift that happens, and the real entropy of the outcome given history and action is that shift plus the noise judged after the update, minus the misfit $\KL(\text{real} \,\|\, \text{forecast})$, checked by enumeration.
+For an exact Bayes learner with the truth in its class the misfit summed over time is at most $\ln(1/w)$ with $w$ the prior weight of the truth, a classical bound attributed to Solomonoff (1978) and Hutter (2005), confirmed through later papers only and stated there without actions.
+Averaged over a truth drawn from the prior, the total misfit paid on real outcomes equals the total information the learner gains in forecast, and both are capped by the prior entropy, checked by simulation ($1.22$ against $1.22$ nats, ceiling $1.22$).
+So each nat by which the forecast is wrong is a nat of learner empowerment, the prior entropy is the stock that Theorem~\ref{cor:residual} calls requisite variety, and the learner's floor is the rate at which the stock is spent.
+This is what lets a floor stated on the forecast speak about real outcomes.
+Open points.
+(i) The case with forgetting, where drift refills the stock.
+(ii) A reference for the bound with actions, and the 1978 original in primary.
+(iii) How it enters Proposition~\ref{prop:budget} and Theorem~\ref{cor:residual}, which stay in forecast form.}
+
+\paragraph{J. Overview of the recipe that the criterion induces (chat of 2026-12-04).}
+On paper, with small tabular runs, and not yet reviewed.
+One construction, weighted particles $M^i_t$, and lower-case laws are densities with respect to $\lambda$ on $\Zcal$ and $\rho$ on $\Ycal$.
+\newcommand{\Jhead}[1]{\par\smallskip\noindent\textsc{#1}\par\nopagebreak\vspace{1pt}}%
+\newcommand{\Jpart}[1]{\par\smallskip\noindent\textbf{#1}\par\nopagebreak\noindent}%
+\newcommand{\Jrows}[1]{\begin{tabular}{@{\hspace{1.2em}}l@{\quad}p{0.9\linewidth}@{}}#1\end{tabular}\par}%
+\newcommand{\Jr}[2]{#1 & \raggedright #2 \tabularnewline}%
+{\footnotesize\setlength{\parskip}{1pt}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+
+\Jhead{Symbols}
+\noindent\begin{tabular}{@{}l@{\quad}l@{\qquad}l@{\quad}l@{}}
+  $\nu$;\; $c_A$, $c_M$ & goal measure; floor levels & $\xi_A$, $\xi_M$ & multipliers \\
+  $q$;\; $\hat p$;\; $\kappa_A$ & outcome law; forecast; classifier of $A$ & $w_t(i) = w(M{=}i \mid X)$ & weights over the particles \\
+  $m$ & memory, all particles and weights & $\tau$;\; $\bar x$ & time to next reset; running average of $x$
+\end{tabular}
+
+\Jhead{Criterion}
+\begin{gather*}
+  \inf_{\text{agent}} H_\nu(\psi_\#\occ), \qquad
+  H_\nu(\psi_\#\occ) = -\int \ln \tfrac{\dd(\psi_\#\occ)}{\dd\nu}(z)\; \dd(\psi_\#\occ)(z), \qquad
+  \psi_\#\occ(B) = \lim_{N} \tfrac1N \textstyle\sum_{t=1}^{N} \mathbf 1[z_t \in B].
+\end{gather*}
+
+\Jhead{How it splits}
+\begin{align*}
+  H_\nu(Z) &= \E\big[\ln \tfrac{\dd\nu}{\dd\lambda}(Z)\big] + H_\rho(Y) + H_\lambda(Z \mid Y) - H_\rho(Y \mid Z) && \text{Eq.~\eqref{eq:classes}} \\
+  H_\rho(Y) + H_\lambda(Z \mid Y) - H_\rho(Y \mid Z) &= I(X;Z) + I(A;Z \mid X) + I_M(M;Z \mid X,A) + H_\lambda(Z \mid M,A) && \text{Eq.~\eqref{eq:split-pomdp}}
+\end{align*}
+
+\Jhead{One identity}
+\[
+  \text{(G)} \qquad H(V \mid W) = \min_\kappa \E\big[-\ln \kappa(V \mid W)\big], \qquad \text{minimiser } \kappa = p(V \mid W).
+\]
+
+\Jhead{Derivation}
+\begin{flalign*}
+  & \inf_{\text{agent}} H_\nu(Z) \;\longrightarrow\; \inf_{\text{agent}} \max_{\xi \ge 0}\; H_\nu(Z) - \xi_A\big(I(A;Z \mid X) - c_A\big) - \xi_M\big(I_M(M;Z \mid X,A) - c_M\big) && \text{Eq.~\eqref{eq:lagrangian}} \\
+  & \quad\longrightarrow\; \inf_{\text{agent}} \max_{\xi \ge 0}\; F && \text{Eq.~\eqref{eq:split-pomdp}} \\
+  & F = \underbrace{\E[-r(Z)]}_{\text{goal}} + \underbrace{I(X;Z)}_{\text{regulation}} + (1 - \xi_A)\, \underbrace{I(A;Z \mid X)}_{\text{empowerment}} + (1 - \xi_M)\, \underbrace{I_M(M;Z \mid X,A)}_{\text{learner}} + \underbrace{H_\lambda(Z \mid M,A)}_{\text{noise}} && \\
+  & \phantom{F = {}} + \xi_A c_A + \xi_M c_M &&
+\end{flalign*}
+Each term by (G), with $\hat p(z \mid x) = \E_{a \sim \pi(\cdot \mid x)}[\hat p(z \mid x, a)]$:
+\begin{flalign*}
+  & I(X;Z) = H_\lambda(Z) - H_\lambda(Z \mid X) = \min\nolimits_q \E\big[-\ln q(Z)\big] - \E\big[-\ln \hat p(Z \mid X)\big] && \\
+  & I(A;Z \mid X) = H_\lambda(Z \mid X) - H_\lambda(Z \mid X,A) = \E\big[\ln \hat p(Z \mid X,A) - \ln \hat p(Z \mid X)\big] && \\
+  & \phantom{I(A;Z \mid X)} = \E\big[\ln \kappa_A(A \mid X,Z) - \ln \pi(A \mid X)\big], \qquad \kappa_A(a \mid x, z) = \pi(a \mid x)\, \hat p(z \mid x, a) / \hat p(z \mid x) && \\
+  & I_M(M;Z \mid X,A) + H_\lambda(Z \mid M,A) = H_\lambda(Z \mid X,A) = \min\nolimits_{\hat p} \E\big[-\ln \hat p(Z \mid X,A)\big] &&
+\end{flalign*}
+
+\Jhead{Loss per step}
+\begin{gather*}
+  F = \lim_{N} \tfrac1N \textstyle\sum_{t=1}^{N} \Lcal_t = \E\big[\textstyle\sum_{t=1}^{\tau} \Lcal_t\big] \big/ \E[\tau], \\
+  \Lcal_t = -r(z_t) + \rho_t + (1 - \xi_A)\, e_t + (1 - \xi_M)\, s_t + n_t + \xi_A c_A + \xi_M c_M, \\
+  \rho_t = \ln \frac{\hat p_t(z_t)}{q_t(z_t)}, \qquad
+  e_t = \ln \frac{\hat p_t(z_t \mid a_t)}{\hat p_t(z_t)}, \qquad
+  s_t = \KL(w_{t+1} \,\|\, w_t), \qquad
+  n_t = \E_{i \sim w_{t+1}}\big[-\ln p^i_t(z_t \mid a_t)\big], \\
+  \rho_t + e_t + s_t + n_t = -\ln q_t(z_t), \qquad
+  s_t + n_t = -\ln \hat p_t(z_t \mid a_t), \qquad
+  \hat p_t(z) = \E_{a' \sim \pi_t(\cdot \mid m_t)}\big[\hat p_t(z \mid a')\big].
+\end{gather*}
+
+\Jhead{Distributing the factors}
+\noindent\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+  term & weight & lowered by acting & lowered or held by the model \\
+  goal $-r(z_t)$ & $1$ & $\pi$ (5) & \\
+  regulation $\rho_t$ & $1$ & $\pi$ (5) & $q = \iota_\#\hat q$ by its (G): $h$ (2), $\iota$ (3) \\
+  empowerment $e_t$ & $1 - \xi_A$ & $\pi$ (5) & the floor's share $-\xi_A e_t$: $h$ (2), $\iota$ (3); $\xi_A$ (6) \\
+  learner $s_t$ & $1 - \xi_M$ & $\pi$ (5) & $h$ (2), $\iota$ (3); $w$ (1) splits $s_t + n_t$; $\xi_M$ (6) \\
+  noise $n_t$ & $1$ & $\pi$ (5) & $h$ (2), $\iota$ (3) \\
+  $\partial F / \partial \pi$ & & gives $\Psi$ (4) & memory (0) carries all of it
+\end{tabular}
+
+\Jhead{Learned parts of $M_t$}
+\noindent For each part, the terms of $\Lcal_t$ that contain it, then ($\Rightarrow$) its update, then its initial value in $M_0$.
+Each update is in the part's own argument, with the other parts at their current values.
+
+\Jpart{0\quad memory}
+\Jrows{
+  \Jr{$\Lcal_t$}{every term, through $\E[\,\cdot \mid X\,] = \E[\,\cdot \mid m\,]$, \; $m_t = (M^i_t, w_t)_{i=1}^{n}$}
+  \Jr{$\Rightarrow$}{$M^i_{t+1} \sim U(\cdot \mid M^i_t, a_t, z_t)$, a kernel, no loss \newline
+     a memory that forgets, as in the tabular runs: for every input $x'$ of the label law the particles are the $n_\Ycal$ label hypotheses, $h(y \mid M^i) = \mathbf 1[y = i]$, with weights $w_t(i \mid x')$ \newline
+     a hypothesis is redrawn uniformly with probability $\lambda$ per step: \; $w_t(\cdot \mid x') \leftarrow (1 - \lambda)\, w_t(\cdot \mid x') + \lambda / n_\Ycal$ for every $x'$ \newline
+     an input reached $\tau$ steps ago, with its weights then on one hypothesis: \; $1 - \max_i w_t(i \mid x') = \big(1 - \tfrac{1}{n_\Ycal}\big)\big(1 - (1 - \lambda)^{\tau}\big)$, \; so $g_t(a) > 0$ for moves toward it}
+  \Jr{$t{=}0$}{$M^i_0$ given, $i = 1, \dots, n$; \; with forgetting, $w_0(\cdot \mid x')$ uniform, the resting law of the kernel}}
+
+\Jpart{1\quad weights $w_t(i)$}
+\Jrows{
+  \Jr{$\Lcal_t$}{learner and noise: \; $s_t + n_t = -\ln \hat p_t(z_t \mid a_t) = \min_{w'} \Big\{ \KL(w' \,\|\, w_t) + \E_{i \sim w'}\big[-\ln p^i_t(z_t \mid a_t)\big] \Big\}$}
+  \Jr{$\Rightarrow$}{$w_{t+1}(i) = w_t(i)\, p^i_t(z_t \mid a_t) / \hat p_t(z_t \mid a_t)$, \quad
+     $s_t = \KL(w_{t+1} \,\|\, w_t)$, \quad $n_t = \E_{i \sim w_{t+1}}\big[-\ln p^i_t(z_t \mid a_t)\big]$ \newline
+     with weights per input, the same rule at the input $x'_t$ that is reached: \; $w_{t+1}(i \mid x'_t) \propto w_t(i \mid x'_t)\, p^i_t(z_t)$}
+  \Jr{$t{=}0$}{$w_0(i) > 0$, \; $\sum_i w_0(i) = 1$}}
+
+\Jpart{2\quad label law $h(y \mid M^i, a)$}
+\Jrows{
+  \Jr{$\Lcal_t$}{regulation, through $q$: \; $q(z) = \E_{y \sim \hat q}[\iota(z \mid y)]$, \quad $\hat q = \E_{(m, a) \sim d^\pi}\big[P(\cdot \mid m, a)\big]$, \quad $P_t(y \mid a) = \sum_i w_t(i)\, h(y \mid M^i_t, a)$ \newline
+     $\phantom{\text{regulation, through $q$: }\;} \partial\, \E\big[-\ln q(Z)\big] \big/ \partial P(y \mid m, a) = -d^\pi(m, a)\; \omega(y)$, \quad $\omega(y) = \E_{z}\big[\iota(z \mid y) / q(z)\big]$ \newline
+     learner and noise: \; $(1 - \xi_M)\, s_t + n_t$, \quad
+     $\hat p_t(z \mid a) = \sum_i w_t(i)\, p^i_t(z \mid a)$, \quad
+     $p^i_t(z \mid a) = \E_{y \sim h(\cdot \mid M^i_t, a)}[\iota(z \mid y)]$ \newline
+     action floor: \; $-\xi_A\, e_t = -\xi_A\big[\ln \kappa_A(a_t \mid m_t, z_t) - \ln \pi_t(a_t \mid m_t)\big]$, \quad
+     $\kappa_A(a \mid m_t, z) = \pi_t(a \mid m_t)\, \hat p_t(z \mid a) \,/\, \hat p_t(z)$}
+  \Jr{$\Rightarrow$}{$\min_h\; -\E_{y \sim P_t(\cdot \mid a_t)}\big[\bar\omega_t(y)\big] + (1 - \xi_M)\, s_t + n_t - \xi_A\, e_t$, \quad
+     $\bar\omega_{t+1}(y) = (1-\alpha)\, \bar\omega_t(y) + \alpha\, \iota(z_t \mid y) / q_t(z_t)$}
+  \Jr{$t{=}0$}{$h_0(y \mid M, a) > 0$}}
+
+\Jpart{3\quad decoder $\iota(z \mid y)$}
+\Jrows{
+  \Jr{$\Lcal_t$}{regulation, through $q$: \; $-\ln q_t(z_t)$, \quad $q_t(z) = \E_{y \sim \hat q_t}[\iota(z \mid y)]$ \newline
+     learner and noise: \; $(1 - \xi_M)\, s_t + n_t$, \qquad action floor: \; $-\xi_A\, e_t$}
+  \Jr{$\Rightarrow$}{$\min_\iota\; -\ln \E_{y \sim \hat q_t}[\iota(z_t \mid y)] + (1 - \xi_M)\, s_t + n_t - \xi_A\, e_t$}
+  \Jr{$t{=}0$}{$\iota_0(z \mid y) > 0$}}
+
+\Jpart{4\quad successor features $\Psi(\cdot \mid m, a) = (\Psi^{Y}, \Psi^{A}, \Psi^{M})$}
+\Jrows{
+  \Jr{$\Lcal_t$}{$\partial F / \partial \pi(a \mid m) = -d^\pi(m)\; Q(m, a)$, \quad
+     $Q(m, a) = \E\big[\sum_{k \ge 0} (f_{t+k} - \bar f) \mid m_t {=} m, a_t {=} a\big]$ \newline
+     $f = -\Lcal_t = \ln \tfrac{\dd q}{\dd\nu}(z) + \xi_A e + \xi_M s$ up to a constant, \quad $\bar f = -F$, \quad from
+     $F = S / D$, \; $\partial F = \tfrac1D\, \partial\, \E\big[\sum_{t=1}^{\tau} (\Lcal_t - F)\big]$ \newline
+     $\varphi_t(a) = \big(P_t(\cdot \mid a),\, e_t(a),\, g_t(a)\big)$, \quad
+     $\Psi(\cdot \mid m, a) = \varphi_t(a) - \bar\varphi + \E_z\, \E_{a' \sim \pi(\cdot \mid m')}\big[\Psi(\cdot \mid m', a')\big]$ \newline
+     $Q(m, a) = \int r_\Ycal(y)\, \Psi^{Y}(\dd y) + \xi_A\, \Psi^{A} + \xi_M\, \Psi^{M}$}
+  \Jr{$\Rightarrow$}{$\Psi^{+}_t = \varphi_t(a_t) - \bar\varphi_t + \hat\Psi(\cdot \mid m_{t+1}, a_{t+1})$, \quad
+     $\hat\Psi(\cdot \mid m_t, a_t) \leftarrow (1-\alpha)\, \hat\Psi(\cdot \mid m_t, a_t) + \alpha\, \Psi^{+}_t$ \newline
+     $(B\Psi)(\cdot \mid m_t, a) = \varphi_t(a) - \bar\varphi_t + \E_{z \sim \hat p_t(\cdot \mid a)}\, \E_{a' \sim \pi_t(\cdot \mid m')}\big[\Psi(\cdot \mid m', a')\big]$, \quad
+     $m' = \big(U(M^i_t, a, z),\, w'\big)$, \; $w'(i) \propto w_t(i)\, p^i_t(z \mid a)$ \newline
+     $\Psi_t = B^k \hat\Psi$, \; $B$ applied $k$ times, and $Q_t$ is $Q$ with $\Psi_t$}
+  \Jr{$t{=}0$}{$\hat\Psi_0 = 0$}}
+
+\Jpart{5\quad policy $\pi(a \mid m)$}
+\Jrows{
+  \Jr{$\Lcal_t$}{every term, through which steps occur: \; $-\E_{a \sim \pi}\big[Q_r(m, a)\big]$, \quad $Q_r = Q_t - \xi_A\, e_t$, \quad $a \sim \pi(\cdot \mid m)$ \newline
+     action floor at this step: \; $-\xi_A\, \E_{a \sim \pi}\, \E_{z \sim \hat p_t(\cdot \mid a)}\big[\ln \kappa_A(a \mid m, z) - \ln \pi(a \mid m)\big]$, \quad
+     $\ln \kappa_A(a \mid m, z) = \ln \pi_t(a \mid m) + \ln \tfrac{\hat p_t(z \mid a)}{\hat p_t(z)}$ \newline
+     $\phantom{\text{action floor at this step: }\;} = -\xi_A\Big(\E_{a \sim \pi}\big[e_t(a)\big] - \KL\big(\pi(\cdot \mid m) \,\|\, \pi_t(\cdot \mid m)\big)\Big)$}
+  \Jr{$\Rightarrow$}{$\max_\pi\, \E_{a \sim \pi}\big[Q_t(m, a)\big] - \xi_A\, \KL\big(\pi(\cdot \mid m) \,\|\, \pi_t(\cdot \mid m)\big)$: \quad
+     $\pi_{t+1}(a \mid m) \propto \pi_t(a \mid m)\, \exp\big(Q_t(m, a) / \xi_A\big)$}
+  \Jr{$t{=}0$}{$\pi_0(a \mid m) > 0$}}
+
+\Jpart{6\quad multipliers $\xi_A$, $\xi_M$}
+\Jrows{
+  \Jr{$\Lcal_t$}{$\xi_A\,(c_A - e_t) + \xi_M\,(c_M - s_t)$}
+  \Jr{$\Rightarrow$}{$\max_{\xi \ge 0}$: \; $\xi_A \leftarrow \max\big(0,\, \xi_A + \eta\,(c_A - \bar e_t)\big)$, \quad $\xi_M \leftarrow \max\big(0,\, \xi_M + \eta\,(c_M - \bar s_t)\big)$}
+  \Jr{$t{=}0$}{$\xi_A = \xi_M = 0$}}
+
+\Jhead{Running averages, $\bar x_{t+1} = (1-\alpha)\, \bar x_t + \alpha\, x_t$}
+\noindent\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\qquad}l@{\quad}l@{\quad}l@{}}
+  $\hat q$ & of $P_t(\cdot \mid a_t)$ & $\hat q_0(y) > 0$ &
+  $\bar\omega$ & of $\iota(z_t \mid \cdot) / q_t(z_t)$ & $\bar\omega_0 = 1$ \\
+  $\bar\varphi$ & of $\varphi_t(a_t)$ & $\bar\varphi_0 = 0$ &
+  $\bar e$, $\bar s$ & of $e_t$, $s_t$ & $\bar e_0 = \bar s_0 = 0$
+\end{tabular}
+
+\Jhead{Computed parts of $M_t$}
+\begin{align*}
+  P_t(y \mid a) &= \textstyle\sum_i w_t(i)\, h(y \mid M^i_t, a), &
+  p^i_t(z \mid a) &= \E_{y \sim h(\cdot \mid M^i_t, a)}\big[\iota(z \mid y)\big], \\
+  \hat p_t(z \mid a) &= \E_{y \sim P_t(\cdot \mid a)}\big[\iota(z \mid y)\big], &
+  q_t(z) &= \E_{y \sim \hat q_t}\big[\iota(z \mid y)\big], \\
+  e_t(a) &= \KL\big(\hat p_t(\cdot \mid a) \,\|\, \hat p_t(\cdot)\big), &
+  g_t(a) &= \textstyle\sum_i w_t(i)\, \KL\big(p^i_t(\cdot \mid a) \,\|\, \hat p_t(\cdot \mid a)\big), \\
+  r_\Ycal(y) &= \E_{z \sim \iota(\cdot \mid y)}\big[\ln \tfrac{\dd q_t}{\dd\nu}(z)\big].
+\end{align*}
+
+\Jhead{Outside the derivation, and not a consequence of $F$}
+\noindent Outside: the rates $\alpha$, $\eta$ and the step of parts 2 and 3, the floor levels, capacity, and the initial values up to their positivity.
+The floor levels are necessary bounds, so they are set with a margin above them.
+Forecast in place of real outcomes: the learner term is under the learner's forecast of $z$ in Eq.~\eqref{eq:split-pomdp} and is taken at the real $z_t$ in $\Lcal_t$, and the policy and $Q_t$ use $e_t(a)$, $g_t(a)$ and $r_\Ycal$ of predicted labels for actions not taken and steps not yet taken.
+The fit of the cache $\hat\Psi$ to the equation for $\Psi$ is a choice, and any features with a linear readout of $f$ serve equally.
+The weight on $s_t$ is $1 - \xi_M$, so any $\xi_M > 0$ weakens the pull toward the true learner term, and for $\xi_M > 1$ the pull reverses.
+In the tabular runs the particles then over-state what an outcome tells them, more so as $\xi_M$ grows.
+The kernel $U$ of part 0 is given, and so is its $\lambda$.
+Without forgetting the weights at every input that is reached converge to one hypothesis, so $g_t(a) \to 0$ and $\xi_M \Psi^{M} \to 0$ for every $\xi_M$, and the learner floor stops reaching the policy.
+With fixed particles $\E\big[\sum_{t < N} s_t\big] = H(w_0) - \E\big[H(w_N)\big] \le \ln n$ per input under the forecast, so no $c_M > 0$ is met in the long run, and forgetting renews what there is to learn.
+In $Q$ the forecast charges what the learner does not know once, and $\xi_M$ pays it back: up to the goal term, $\E_{z \sim \hat p_t(\cdot \mid a)}\big[\ln q_t(z)\big] + \xi_M\, g_t(a) = -\KL\big(\hat p_t(\cdot \mid a) \,\|\, q_t\big) - \sum_i w_t(i)\, H\big(p^i_t(\cdot \mid a)\big) - (1 - \xi_M)\, g_t(a)$.
+So what the learner does not know has to sit in the weights, where $\xi_M$ weighs it.
+With soft label laws it sits in $H(p^i_t)$ instead, and in the tabular runs the agent then settles one cell short of the cell of lowest long-run outcome entropy.
+In the tabular runs with the label hypotheses of part 0 ($11 \times 11$ field, $\lambda = 5 \cdot 10^{-5}$, 48 seeds) the agent is first raised in the start corner and then released: with no floors it is still in the start corner at the end in all 48 runs, and the cell of lowest long-run outcome entropy is never its most visited cell.
+With both floors raised and then the action floor at $0$ and the learner floor falling linearly to $0$, that cell is its most visited cell at the end in 46 runs, with a median outcome entropy of $0.0042$ against $0.0041$ for the cell.
+The window of $\hat q$ is $10^4$ steps in these runs, and with $10^2$ steps and no raising at the start the count is 45 of 48.
+}
+\endgroup

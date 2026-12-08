@@ -1,11 +1,11 @@
 % !TEX root = ../main.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section[The Good Regulator Framework for Reinforcement Learning]{The Good Regulator Framework for Reinforcement Learning}
+\section[The Good Regulator Expressed through Reinforcement Learning]{The Good Regulator Expressed in Reinforcement Learning terms}
 \label{sec:objective}
 
 
 The good regulator of \citet{Conant-good70} is a cybernetic take on control that formulates regulation as counteracting arbitrary disturbances to achieve desirable outcomes over a distribution of states (Figure~\ref{fig:oneshot}).
-Arguably the paper is best known for its aphorism ``\textbf{every good regulator of a system must be a model of that system}'', which imposes a necessary condition for the simplest optimal regulator to represent the system it regulates.
+The paper is perhaps best known for its aphorism ``\textbf{every good regulator of a system must be a model of that system}'', which imposes a necessary condition for the simplest optimal regulator to represent the system it regulates.
 This modelling condition is a consequence of the surrounding framework, which is a useful theoretical frame that overlaps in some parts, and diverges in others, from the concepts we usually deal with in reinforcement learning (RL).
 Therefore, this section adapts the good regulator recipe to modern RL by interpreting the underlying statements of good regulator to explicit RL machinery.
 The resulting object is a modelling recipe and optimization objective compatible with convex RL \citep{Zahavy-reward21}, from which the following sections derive an identifiability condition and algorithm to find general policies.
@@ -93,22 +93,25 @@ The criterion pushes the regulator to act on the simplest model that minimizes t
 \end{tcolorbox}
 
 
-\paragraph{A Good Regulator Recipe for RL.}
+\section[Alignment as coarse-graining]{\add{Alignment as coarse-graining}}
+\label{sec:alignment}
+
+% \paragraph{A Good Regulator Recipe for RL.}
 We now turn the criterion and our view of disturbances and models into an RL recipe in two parts.
 The first is how the outcome and its entropy criterion align with goal-reaching behaviour through the good set $G \subset \Zcal$.
 The second, and more involved, part is what an agent can at best capture of the outcome.
-This latter part is determined by the affordances.
+% This latter part is determined by the affordances.
 % This depends on the causal structure of the outcome law and on the affordances the environment consequently offers the agent.
-\begin{definition}[Affordances \citep{Gibson-ecological79, Khetarpal-what20}]\label{def:affordances}
-  The affordances of an agent are the effects that its environment permits as a consequence of the agent, which influences the environment strictly through actions produced by an internal mapping from observations over time.
-\end{definition}
-Affordances are thus conceptually similar to the set of admissible occupancies $\Occ$ as they induce the set of outcome laws that the agent can reach.
-We introduce the term to impose structure on the policy class, akin to how the belief does with $\Pi_b \subset \Pi$, so that we can express modelling conditions.
-The outcome law imposes a necessary lower bound on the affordances, whereas the affordances impose an upper bound on what the agent can achieve of that outcome.
-Between these bounds, the criterion pushes the model down until it just satisfies the law of requisite variety \citep{Ashby-introduction56}.
-Thus, an agent with too limited affordances sits below this bound and must coarse-grain the outcome law.
-Both parts matter for goal-reaching behaviour because entropy depends on the space it is measured on, which is set by the goal we assign, our agent's affordances and their interplay.
-We express goal-seeking through the agent's affordances in the algebra of entropy on measurable spaces, where the pushforward to a coarse-grained law and a change of measure and base give the following theorem.
+% \begin{definition}[Affordances \citep{Gibson-ecological79, Khetarpal-what20}]\label{def:affordances}
+%   The affordances of an agent are the effects that its environment permits as a consequence of the agent, which influences the environment strictly through actions produced by an internal mapping from observations over time.
+% \end{definition}
+% Affordances are thus conceptually similar to the set of admissible occupancies $\Occ$ as they induce the set of outcome laws that the agent can reach.
+% We introduce the term to impose structure on the policy class, akin to how the belief does with $\Pi_b \subset \Pi$, so that we can express modelling conditions.
+This is governed by the \textit{law of requisite variety} \citep{Ashby-introduction56}, which lower-bounds the entropy of the outcome with that of the disturbance and what control reduces, $H(Z) \ge H(D) - I(D; A)$.
+The law requires an agent to have sufficient complexity to counteract that of the world and attain a global optimum.
+Conversely, an agent that is too simple sits below this bound and effectively coarse-grains the outcome law.
+Both parts matter because entropy depends on the space it is measured on, which is set by the environment, the goal, the agent specification, and their interplay.
+We thus formulate our primary objective as the entropy of the outcome law against a goal measure, as given by the theorem below.
 \begin{theorem}[The good regulator criterion for RL]
 \label{thm:criterion}
     Let $\nu \ll \lambda$ be a goal and a base measure on $\Zcal$ with $\psi_\# \occ \ll \nu, \forall \pi$, and let $Y = \hat\psi(\hat b, A)$ be the agent's outcome prediction from an approximate belief $\hat b$ on a space $\Ycal$ with reference $\rho$ such that $\E_\pi[\delta_Y] \ll \rho$ and $H_\rho(Y)$ is finite, $\forall \pi$, consistent in that $Z \mid Y \sim \iota(Y)$ for a fixed $\iota\colon \Ycal \to \Delta(\Zcal)$.
@@ -121,15 +124,16 @@ We express goal-seeking through the agent's affordances in the algebra of entrop
     where every term is a functional of the $Y$ law.
     The infimum over $\Pi$ is attained by a deterministic policy in $\Pi_b$ when the belief is closed and sufficient, and finite-valued for the long-run occupancy.
 \end{theorem}
+The last statement is precisely a requisite-variety requirement, since a belief is needed to deal with general non-Markovian effects.
+Without it, in some tasks the agent may have to randomise \citep{Singh-learning94} or could converge to suboptimal solutions \citep{Esponda-berknash16}, both amount to an effective coarse-graining.
+Take as an example an optimal memoryless policy in a POMDP, its structure is unable to directly reduce residual entropy.
+Therefore, a model has to factor these effects through into the policy, which leans again on requisite-variety and the good-regulator modelling interpretation we gave earlier (error control as cause control on an internal model).
 
-The theorem implies sufficient conditions on the agent's affordances, since an overly strong coarse-graining can shift the regulator below requisite variety, which may force it to randomise \citep{Singh-learning94}.
-It also ties back to the notion of modelling, since by Definition~\ref{def:affordances} the representation $\hat b$, $\hat\psi$, $\iota$ and $\hat P$ is itself an affordance when viewing learning as another regulator within the same agent, whose actions modulate the primary representation.
-We have not stated what the requisite-variety floor is, as it depends on both the affordances and how the goal aligns on $Z$, this is made precise next.
 
-The goal term of Eq.\eqref{eq:classes} reinterprets reward as a log volume ratio $r(z) = -\ln \tfrac{\dd\nu}{\dd\lambda}(z)$ between the goal and the base measure on $\Zcal$.
-Through $\iota$ the agent experiences this alignment signal on $\Ycal$ as $r_\Ycal(y) = \E_{Z \sim \iota(y)}[r(Z)]$, the reward it expects under the outcome law it predicts.
+To express goal alignment, its term in Eq.\eqref{eq:classes} writes reward as a log volume ratio $r(z) = -\ln \tfrac{\dd\nu}{\dd\lambda}(z)$ between the goal and base measure on $\Zcal$.
+Through $\iota$ the agent sees this alignment signal on $\Ycal$ as $r_\Ycal(y) = \E_{Z \sim \iota(y)}[r(Z)]$, the reward it expects under the outcome law it predicts.
 By consistency the goal term is $\E\big[\ln \tfrac{\dd\nu}{\dd\lambda}(Z)\big] = -\E[r_\Ycal(Y)]$, which shows that the signal the agent experiences on $\Ycal$ aligns with the exact goal term on $\Zcal$.
-Rescaling $r_\Ycal$ by a factor $\beta$ gives the following proposition.
+Rescaling $r_\Ycal$ by a temperature $\tfrac1\beta$ gives the proposition below.
 \begin{proposition}[Goal alignment]\label{prop:alignment}
   Let $\nu$ and $\lambda$ be such that $\dd\nu / \dd\lambda > 0$ exists, and let $r = -\ln \tfrac{\dd\nu}{\dd\lambda}$.
   \begin{enumerate}
@@ -145,6 +149,7 @@ Prop.~\ref{prop:alignment} includes the good set of \citet{Conant-good70} in the
 This differs from the original work, which keeps the good set as an implicit requirement next to the entropy criterion.
 The two framings do not conflict, since the goal measure only shifts their criterion to a finer space.
 The next proposition states this as a pushforward from a fine space onto an observed outcome space $\Zcal$.
+% Resolved 2026-11-30: the observation set is \mathcal O in the preliminaries, so \Omega is only the fine space here and in Figure 2 (figs/lamps).
 \begin{proposition}[Reward through coarse-graining]\label{prop:hidden-volume}
   Let $\nu$, $\lambda$ and $r$ be as in Proposition~\ref{prop:alignment}.
   For every $r$ there exists a fine space $(\Omega, \mu)$ with outcome map $J\colon \Omega \to \Zcal$ such that $\nu = J_\#\mu$, and $H_\nu(Z)$ is the entropy of the fine state against $\mu$ whenever its law given $Z$ is $\mu$ on $J^{-1}(Z)$ under every $\pi$.
@@ -175,7 +180,7 @@ Similarly, the disturbance $D$ redraws the combination uniformly at random at ev
 The outcome $Z$ is the colour that the mixture of light blends into.
 The criterion minimises $H_\nu(Z) = H_\lambda(Z) - \E[r(Z)]$, the entropy of the colour law minus the expected reward $r(z) = -\ln \tfrac{\dd\nu}{\dd\lambda}(z)$ of Prop.~\ref{prop:alignment}.
 Panel (a) shows how the goal measure is constructed, where $\mu$ counts each combination of lit lamps once and $J$ groups them by the colour they blend into, such that $\tfrac{\dd\nu}{\dd\lambda}$ gives the number of combinations behind each colour.
-As a consequence, the disturbance pushes the agent towards the common colours, while the reward pushes it towards the rarer, more rewarding ones.
+As a consequence, the disturbance pushes the agent towards the common colours, while the reward pushes it towards the rarer ones.
 Panel (b) shows the agent's side, where we assume it observes only whether the colour is a primary, a secondary or white, so its prediction $Y$ is this class under the counting reference $\rho$.
 None of the actions can favour a colour within these classes, so $Y$ is the simplest sufficient model for this agent and $\iota(y)$ maps the classes back to their colours with fixed and equal weight.
 To the agent this spread over colours is indistinguishable from noise on $\Zcal$, and is thus referred to as the residual.
@@ -192,10 +197,10 @@ The right side of panel (c) also shows that, as the disturbance resets the envir
 \begin{tcolorbox}[colback=gray!4, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
 \small
 \textbf{Takeaway on the Recipe.}
-The good regulator frames an RL objective as minimizing the entropy of an outcome law in Eq.\eqref{eq:classes}.
-The measure of this entropy must encode goal-seeking behavior, and the agent's affordances (Def.\ref{def:affordances}) determine how the outcome law is affected and represented.
-The law of requisite variety and the agent's affordances are what lead to the necessary modelling criterion of \citet{Conant-good70}, since unmodelled aspects of the regulation problem within the agent's affordances show up as residual entropy.
-An optimal policy is deterministic for an agent with a sufficient belief, whereas for an insufficient agent, whose affordances sit below the requisite variety, it may have to randomize.
+The good regulator frames an RL objective as minimizing the entropy of an outcome law in Eq.~\eqref{eq:classes}.
+The measure of this entropy must encode goal-seeking behavior, and the agent's structural variety determines how the outcome law is at best affected and represented.
+We interpret the law of requisite variety \citep{Ashby-introduction56} as underpinning the necessary modelling criterion of \citet{Conant-good70}, since unmodelled aspects may show up as residual entropy.
+An optimal policy is deterministic for an agent with a sufficient belief, whereas an insufficient agent effectively coarse-grains the outcome law.
 \end{tcolorbox}
 
 
