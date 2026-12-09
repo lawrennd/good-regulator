@@ -18,7 +18,7 @@ In theory $\hat q$ is determined by the model and the policy, so a separate esti
 This amortisation is still part of the learner's affordances under Definition~\ref{def:affordances}, since under bounded reasoning $\hat q$ is bottlenecked by its class and capacity.
 This structure and its imposed modelling conditions serve as the main algorithm principles.
 
-However, plugging these estimates naively into the iteration for Eq.~\eqref{eq:gibbs_criterion} introduces the dark room problem \citep{Friston-dark12}.
+However, plugging these estimates naively into the iteration for Eq.~\eqref{eq:gibbs_criterion} triggers a response akin to what \citet{Friston-dark12} has called the dark room problem.
 This means that the policy moves to a stable state where nothing happens, or the learner collapses the representation into a `dark' stable state.
 The first problem was a criterion that is indifferent among such stable states, which \S\ref{sec:objective} already resolved through the goal measure $\nu$ that reassigns volume to the desired outcomes.
 The second problem and the focus of this section is identifiability.
@@ -57,7 +57,7 @@ Thus, the regulator must predict at a finite resolution to prevent infinite entr
 The chain rule of MI over all variables gives the following proposition.
 \begin{proposition}[Entropy decomposition]
     \label{prop:split-pomdp}
-    The predictive, residual, and ambiguity terms of Eq.~\eqref{eq:classes} split \add{over the history, the action and the internal model} as
+    The predictive, residual, and ambiguity terms of Eq.~\eqref{eq:classes} split \add{over the history, $X$, the action, $A$, and the internal model, $M$,} as
     % \begin{center}
     %   \del{$H_\rho(Y) = I(X;Y) + I_A(A;Y \mid X) + H_\rho(Y \mid X,A),$}\\
     %   \del{$H_\rho(Y \mid Z) = I(X;Y \mid Z) + I(A;Y \mid X,Z) + H_\rho(Y \mid X,A),$}\\
@@ -97,7 +97,7 @@ For $\xi_i \ge 0$, Eq.~\eqref{eq:gibbs_criterion} admits the Lagrangian
 \end{equation}
 This again reuses the convex RL machinery of \S\ref{sec:prelim} by holding $q$ and $\xi$ fixed in the outer problem to obtain a conventional RL problem.
 The information terms act as bonuses weighted by $\xi$ next to the reward $\ln \tfrac{\dd q}{\dd\nu}(Z)$, which preserve exploration and policy stochasticity at the cost of increased entropy.
-They are also similar to the expected free energy \citep{Friston-active15}, which uses fixed weights for the learner bonuses, whereas ours are a constraint derived from the criterion.
+The mathematical form is similar to the expected free energy of \citet{Friston-active15}. However there  fixed weights are used for the learner bonuses, whereas in our decomposition the weights are a constraint derived from the criterion.
 The final steps are then choosing $c_i$ so that we converge to an optimal regulator, and an algorithm for Eq.~\eqref{eq:lagrangian}.
 
 

@@ -5,7 +5,7 @@
 
 
 The good regulator of \citet{Conant-good70} is a cybernetic perspective on control that formulates regulation as counteracting arbitrary disturbances to achieve desirable outcomes over a distribution of states (Figure~\ref{fig:oneshot}).
-The paper is perhaps best known for its aphorism ``\textbf{every good regulator of a system must be a model of that system}'', which imposes a necessary condition for the simplest optimal regulator to represent the system it regulates.
+The paper is perhaps best known for its aphorism ``every good regulator of a system must be a model of that system'', which imposes a necessary condition for the simplest optimal regulator to represent the system it regulates.
 This modelling condition is a consequence of the surrounding framework. In this paper we use that framework as a theoretical foundation that overlaps in some parts, and diverges in others, from the concepts more usually encountered in reinforcement learning (RL).
 We adapt the good regulator recipe to modern RL by re-interpreting the underlying statements of good regulator and demonstrating their corresopndence to well-known RL machinery.
 This framing provides us with a modelling recipe and optimization objective compatible with convex RL \citep{Zahavy-reward21}. The perspecitve allows us to  derive an identifiability condition and an algorithm to find general policies.
@@ -76,7 +76,7 @@ The last core ingredient from the good regulator to map onto RL is the disturban
 Like the abstraction of state, disturbances are general, as they can be exogenous or endogenous to the agent and regular or irregular in time.
 An exogenous disturbance most closely maps onto error-controlled regulation, as it enters through the dynamics $P$ or the outcome channel $\psi$ and the agent can only counteract its effects.
 For instance, it can be irreducible measurement or actuator noise, an occlusion of the state, or a drift in the environment law.
-The cause-controlled setting is more subtle, ostensibly this setting suggests that the disturbance is encountered \emph{before} it enters teh state. But note that whether a disturbance is viewed as entering before or after depends on the boundary of the environment and the agent.
+The cause-controlled setting is more subtle, ostensibly this setting suggests that the disturbance is encountered \emph{before} it enters the state. But note that whether a disturbance is viewed as entering before or after depends on the boundary of the environment and the agent.
 For example, consider a cow that senses cold air at its skin before its blood temperature falls \citep[see][p.~92]{Conant-good70}. If the reguland, $Z$, is the blood temperature then we can see this as cause control. But if the reguland is the skin temperature we can see this as error control.
 Endogenous examples of cause control follow more naturally, since an agent can read its own processes before they take effect, for example by anticipating the interference of its own learning or the sensory changes that its actions will cause in its own embodiment. For example, consider walking off the end of a travelator or an escalator. An adult, having experienced this movement many times before can see the end of the travelator and adjust their step in anticipation (cause control). A child who hasn't experienced the travelator before has to adjust their step based on how they sense their foot hitting the stationary ground beyond the travelator (error control).
 
@@ -90,25 +90,12 @@ The simplest optimal policy thus factors through the belief, and therefore the b
 \begin{tcolorbox}[colback=gray!4, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
 \small
 \textbf{Takeaway on Models.}
-A cause-controlled regulator must model how the disturbance causes the state, and an error-controlled regulator is a cause-controlled regulator on a model of the cause.
+A cause-controlled regulator must model how the disturbance causes the state. If the past contains information about the cause, then an error-controlled regulator can be a cause-controlled regulator on a model of the cause.
 The criterion pushes the regulator to act on the simplest model that minimizes the entropy of the outcome law.
 \end{tcolorbox}
 
-
-\section[Alignment as coarse-graining]{\add{Alignment as coarse-graining}}
-\label{sec:alignment}
-
-% \paragraph{A Good Regulator Recipe for RL.}
-We now turn the criterion and our view of disturbances and models into an RL recipe in two parts.
-The first is how the outcome and its entropy criterion align with goal-reaching behaviour through the good set $G \subset \Zcal$.
-The second, and more involved, part is what an agent can at best capture of the outcome.
-% This latter part is determined by the affordances.
-% This depends on the causal structure of the outcome law and on the affordances the environment consequently offers the agent.
-% \begin{definition}[Affordances \citep{Gibson-ecological79, Khetarpal-what20}]\label{def:affordances}
-%   The affordances of an agent are the effects that its environment permits as a consequence of the agent, which influences the environment strictly through actions produced by an internal mapping from observations over time.
-% \end{definition}
-% Affordances are thus conceptually similar to the set of admissible occupancies $\Occ$ as they induce the set of outcome laws that the agent can reach.
-% We introduce the term to impose structure on the policy class, akin to how the belief does with $\Pi_b \subset \Pi$, so that we can express modelling conditions.
+\paragraph{Requisite variety}
+Before providing the details, it is also worth reviewing the perspective W. Ross Ashby took on regulation. Much of his thinking was centred on the \emph{law of requisite variety} (see box). 
 
 \begin{tcolorbox}[colback=gray!4, colframe=gray!60, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
 \small
@@ -119,15 +106,39 @@ H(Z) \ge H(D) - I(D; A).
 It tells us that the agent must have sufficient complexity to counteract the disturbance to obtain the optimum.
 \end{tcolorbox}
 
+The good regulator theorem is sometimes dismissed as near-trivial. We can see why if we look at what happens when  the regulator reads the system state $S$ directly. In that case stating that the simplest optimal regulator is a function of $S$ says very little that relates to the notion of a ``model'' as a compression or abstraction of the real world.
+Our reading places the content of the theorem in an information bottleneck between what the regulator reads and what the outcome depends on. Information bottlenecks of this type can trigger the law of requisite variety. 
+In the cause-controlled setting the regulator reads $D$, but $Z = \psi(S,A)$ depends on $D$ only through $S$, so the simplest optimal policy must factor through $\phi$.
+In the POMDP the policy reads the history $x$, but the outcome law depends on $x$ only through the belief $b(x)$, so the simplest optimal policy must factor through $b$.
+In both cases the regulator has to compute a summary it is not given, and the aphorism's model is this summary rather than the observation.
+The usual criticism holds when there is no bottleneck, when the summary is the identity. Arguably, \citet{Conant-good70} invite this criticism by proving their theorem in that case and leaving cause control to the discussion.
+Note that a bottleneck alone does not force the model to have an explicit internal representation. Factoring through $b$ requires only that histories with the same belief receive the same action.
+Further constraints, such as limited capacity or reuse of the regulator across several objectives, are needed to turn this factorisation into a stored belief \citep[see e.g.][]{Wentworth-fixing21}.
 
-This is governed by the \textit{law of requisite variety} \citep{Ashby-introduction56}, which lower-bounds the entropy of the outcome with that of the disturbance and what control reduces, $H(Z) \ge H(D) - I(D; A)$.
-The law requires an agent to have sufficient complexity to counteract that of the world and attain a global optimum.
-Conversely, an agent that is too simple sits below this bound and effectively coarse-grains the outcome law.
-Both parts matter because entropy depends on the space it is measured on, which is set by the environment, the goal, the agent specification, and their interplay.
+
+\section[Goal alignment as change of measure]{\add{Alignment as change of measure}}
+\label{sec:alignment}
+
+% \paragraph{A Good Regulator Recipe for RL.}
+We now have enough context to interpret the minimum entropy as an RL recipe with  two parts.
+The first part shows how the a successful outcome and its entropy criterion align with goal-attaining behaviour. They key is in what \citeauthor{Conant-good70} refer to as the `good set' $G \subset \Zcal$ which provides the notion of success.
+The second part is a little more involved and involves modelling the success outcome through from the agent's perspective. 
+% This latter part is determined by the affordances.
+% This depends on the causal structure of the outcome law and on the affordances the environment consequently offers the agent.
+% \begin{definition}[Affordances \citep{Gibson-ecological79, Khetarpal-what20}]\label{def:affordances}
+%   The affordances of an agent are the effects that its environment permits as a consequence of the agent, which influences the environment strictly through actions produced by an internal mapping from observations over time.
+% \end{definition}
+% Affordances are thus conceptually similar to the set of admissible occupancies $\Occ$ as they induce the set of outcome laws that the agent can reach.
+% We introduce the term to impose structure on the policy class, akin to how the belief does with $\Pi_b \subset \Pi$, so that we can express modelling conditions.
+
+
+The law of requisite variety shows that an agent has to have sufficient complexity to counteract that of the world and attain a global optimum.
+Any agent that is too simple would sit below this bound. For such an agent the disturbances must be summarised, or coarse-grained, before translation to agent actions. 
+
 We formulate the primary objective as the entropy of the outcome law against a goal measure, as given by the theorem below.
 \begin{theorem}[The good regulator criterion for RL]
 \label{thm:criterion}
-    Let $\nu \ll \lambda$ be a goal and a base measure on $\Zcal$ with $\psi_\# \occ \ll \nu, \forall \pi$, and let $Y = \hat\psi(\hat b, A)$ be the agent's outcome prediction from an approximate belief $\hat b$ on a space $\Ycal$ with reference $\rho$ such that $\E_\pi[\delta_Y] \ll \rho$ and $H_\rho(Y)$ is finite, $\forall \pi$, consistent in that $Z \mid Y \sim \iota(Y)$ for a fixed $\iota\colon \Ycal \to \Delta(\Zcal)$.
+    Let $\nu \ll \lambda$ be a success measure and a base measure on $\Zcal$ with $\psi_\# \occ \ll \nu, \forall \pi$, and let $Y = \hat\psi(\hat b, A)$ be the agent's outcome prediction from an belief $\hat b$ on a space $\Ycal$ with reference $\rho$ such that $\E_\pi[\delta_Y] \ll \rho$ and $H_\rho(Y)$ is finite, $\forall \pi$, consistent in that $Z \mid Y \sim \iota(Y)$ for a fixed $\iota\colon \Ycal \to \Delta(\Zcal)$.
     The criterion on the law $Z \sim \psi_\# \occ$ decomposes as
     \begin{equation}
       \inf_{\pi \in \Pi} H_\nu(Z), \quad \mathrm{where} \quad H_\nu(Z) = \underbrace{H_\rho(Y)}_{\text{predictive}} + \underbrace{H_\lambda(Z \mid Y)}_{\text{residual}} + \underbrace{\E\big[\ln \tfrac{\dd\nu}{\dd\lambda}(Z)\big]}_{\text{goal}} - \underbrace{H_\rho(Y \mid Z)}_{\text{ambiguity}},
@@ -137,7 +148,7 @@ We formulate the primary objective as the entropy of the outcome law against a g
     where every term is a functional of the $Y$ law.
     The infimum over $\Pi$ is attained by a deterministic policy in $\Pi_b$ when the belief is closed and sufficient, and finite-valued for the long-run occupancy.
 \end{theorem}
-The last statement is precisely a requisite-variety requirement, since a belief is needed to deal with general non-Markovian effects.
+The last statement is a requisite-variety requirement, since a belief is needed to deal with general non-Markovian effects.
 Without it, in some tasks the agent may have to randomise \citep{Singh-learning94} or could converge to suboptimal solutions \citep{Esponda-berknash16}, both amount to an effective coarse-graining.
 Take as an example an optimal memoryless policy in a POMDP, its structure is unable to directly reduce residual entropy.
 Therefore, a model has to factor these effects through into the policy, which leans again on requisite-variety and the good-regulator modelling interpretation we gave earlier (error control as cause control on an internal model).
@@ -160,7 +171,7 @@ Rescaling $r_\Ycal$ by a temperature $\tfrac1\beta$ gives the proposition below.
 \end{proposition}
 Prop.~\ref{prop:alignment} includes the good set of \citet{Conant-good70} in the entropy criterion through the goal measure, and the agent pursues this criterion on its own space through $r_\Ycal$.
 This differs from the original work, which keeps the good set as an implicit requirement next to the entropy criterion.
-The two framings do not conflict, since the goal measure only shifts their criterion to a finer space.
+The two framings do not conflict, since the goal measure only shifts the original criterion to a finer space.
 The next proposition states this as a pushforward from a fine space onto an observed outcome space $\Zcal$.
 % Resolved 2026-11-30: the observation set is \mathcal O in the preliminaries, so \Omega is only the fine space here and in Figure 2 (figs/lamps).
 \begin{proposition}[Reward through coarse-graining]\label{prop:hidden-volume}
